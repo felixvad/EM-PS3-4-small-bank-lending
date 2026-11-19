@@ -1,4 +1,4 @@
-# Replicating *[Paper Title]* ([Author(s)], [Journal], [Year])
+# Replicating *Small Bank Lending in the Era of Fintech and Shadow Banking: A Sideshow?* (Taylor A. Begley & Kandarp Srinivasan, Northeastern U. D’Amore-McKim School of Business Research Paper No. 3317672, 2019)
 
 > **Empirical Methods (22MO0010) · University of Zurich · HS 2026**
 > Problem Sets 3 & 4 – Replicating a Research Paper
