@@ -36,5 +36,3 @@ Throughout the code suffixes have the following convention:
 
 04_LenderLevelTests.do produces:
 	Table A.4 
-
-	Test Test
