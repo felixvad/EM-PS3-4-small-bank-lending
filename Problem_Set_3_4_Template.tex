@@ -65,7 +65,7 @@ mortgage lending data from 2008 to 2015, the authors examine how these shocks af
 identify how small banks respond to the withdrawal of the Big4. They also analyze whether changes in GSE financing costs influence small banks' lending decisions. The results show that small banks expand their lending 
 in areas where the Big4 withdraw, particularly through loans held on their own balance sheets. Furthermore, the removal of g-fee discounts allows small banks to increase their GSE lending, while higher overall g-fees 
 encourage balance sheet lending. Overall, the findings suggest that small banks benefit from regulatory and financing cost differences, helping them remain competitive despite the growing importance of nonbank lenders.
-\\=> Replication und Extension muss noch ergänzt werden
+\\\textcolor{red}{$\Rightarrow$ Replication und Extension muss noch ergänzt werden}
 % Your text
 
 \section{Data and Methodology}
@@ -75,18 +75,117 @@ encourage balance sheet lending. Overall, the findings suggest that small banks 
 
 \instr{Worksheet~A.2 should help you understand which data you need and which adjustments you will have to make for the replication.}
 
-% Your text
+Mortgage originations data originates from Home Mortgage Disclosure Act (HMDA) database. Only home purchase and financing data was included in the analysis. The number of loans rather than the amount was used in the analysis. Lenders are matched to their ultimate parent companies (Avery's HMDA Lender file), so that affiliated mortgage companies are counted with their holding company. Nonbanks are mortgage originators that do not take deposits. Nonbanks were divided into Fintechs which use financial technology and shadow banks which do not. They categorized the institutions into seven “lender classes”: Big4, large banks, intermediate banks, small banks, credit unions, shadow banks and fintech lenders. The main dataset is a lender class x country panel (2008-2015). Loans sold to Fannie Mae and or Freddie Mac according to HDMA date, were classified as “GSE loans”.
 
 \subsection{Empirical strategy}
 
-\instr{Think about what you need to explain the identification strategy of the authors and why they believe that it is valid. Appendix~B.1 summarizes the main points for OLS, panel data and IV designs. You can use these as a reference.}
+\textcolor{red}{Think about what you need to explain the identification strategy of the authors and why they believe that it is valid. Appendix~B.1 summarizes the main points for OLS, panel data and IV designs. You can use these as a reference.
+\\ hend mir das?}
+\subsection{Empirical Strategy}
 
-% Your text. Example of a numbered equation that you can refer to with
-% equation~\eqref{eq:main}:
-%
-% \begin{equation}\label{eq:main}
-%   Y_{it} = \alpha_i + \lambda_t + \beta X_{it} + \gamma' W_{it} + \varepsilon_{it}
-% \end{equation}
+\paragraph{Methodology}
+The authors study how small banks respond to the regulatory 
+burden on the Big4 after the financial crisis. Since regulation 
+affected lenders unevenly, they split lenders into Big4, large, 
+intermediate, and small banks, and consider credit unions and 
+nonbanks as well. Their main result, that small banks strongly 
+substitute for the retreating Big4, is estimated using OLS 
+and subsequently instrumental variables (IV).
+
+\paragraph{OLS}
+They regress each lender class's county-level lending growth 
+(2008--2015) on county-level Big4 lending growth. They include 
+state fixed effects to absorb state-level differences, such as 
+the legal environment, and county-level controls: demographics, 
+house price growth, local lending market conditions, and the 
+2008 traditional bank share of mortgage lending to approximate 
+demand for banking services. Standard errors are clustered at 
+the MSA level, since neighboring counties are economically 
+linked and their shocks are likely to be correlated.
+
+\medskip
+\noindent
+\textit{Assumptions}
+OLS requires a linear model without perfect multicollinearity 
+and conditional mean independence (CLRM Assumption 2): 
+conditional on the fixed effects and controls, Big4 lending 
+growth must be uncorrelated with the error term. Looking at 
+growth instead of levels helps account for time-invariant 
+county characteristics, provided their effects are additive 
+and constant over time. Clustering allows arbitrary error 
+correlation within an MSA and assumes independence across MSAs.
+
+\medskip
+\noindent
+\textit{Threats}
+The main threat is omitted variable bias from unobserved 
+and time-varying demand shocks. For example, mistrust could 
+weaken demand for the Big4 and shift it to smaller banks. 
+This would create a negative correlation between Big4 and 
+small bank lending growth without any supply-side substitution, 
+so OLS would overstate the magnitude of the effect 
+(a bias away from zero). Controls and state fixed effects 
+account for observable county characteristics and common 
+state-level differences, but cannot eliminate unobserved 
+county-specific demand shocks. Further concerns are simultaneity, 
+measurement error in Big4 lending growth, and controls measured 
+over the same period as the outcome, which may themselves 
+respond to credit supply.
+
+\paragraph{IV}
+To address this endogeneity, the authors use two-stage least 
+squares (2SLS). In the first stage, Big4 lending growth is 
+regressed on an instrument, state fixed effects, and controls. 
+In the second stage, lender-class growth is regressed on the 
+predicted Big4 lending growth, together with the controls and 
+state fixed effects. The coefficient thus captures the response 
+to the variation in Big4 lending growth induced by the instrument, 
+assuming instrument validity.
+
+Two instruments are used: (1) the Big4's county origination 
+share in 2008, which is predetermined and captures the scope 
+for withdrawal, and (2) county exposure to post-crisis lawsuit 
+penalties, constructed by weighting each Big4 bank's penalties 
+with its 2008 county origination share. Both instruments yield 
+a strong first stage, with F-statistics of approximately 
+2,670 and 957, respectively.
+
+\medskip
+\noindent
+\textit{Assumptions}
+The IV approach relies on three key conditions:
+(1) relevance, meaning that the instrument must explain 
+variation in Big4 lending growth conditional on the controls, 
+which is supported by the first-stage F-statistics;
+(2) instrument exogeneity, meaning that the instrument must 
+be uncorrelated with unobserved determinants of other lenders' 
+growth; and (3) the exclusion restriction, meaning that the 
+instrument must affect other lenders' growth only through 
+Big4 lending growth.
+
+The authors support the plausibility of these assumptions 
+with demand-related controls, state fixed effects, lagged 
+instruments (Big4 shares from 2005 and 2002), and the similarity 
+of results across both instruments. A 10 percentage point 
+larger decline in Big4 lending growth corresponds to an 
+8.8 and 9.7 percentage point increase in small bank lending 
+growth, respectively, compared to 6.6 percentage points 
+in OLS.
+
+\medskip
+\noindent
+\textit{Threats}
+The exclusion restriction cannot be tested directly. 
+The 2008 Big4 share is not randomly assigned: it correlates 
+with population, income, and minority share and exhibits 
+regional patterns. If such factors also drive small bank 
+lending growth beyond the included controls, the IV estimate 
+may remain biased. The lawsuit instrument is constructed 
+using the same 2008 origination shares, meaning that both 
+instruments may be subject to similar sources of endogeneity. 
+Finally, under treatment effect heterogeneity, IV estimates 
+may reflect instrument-specific responses that do not 
+necessarily generalize to all counties. \\ \textcolor{red}{hier weglassen und erst bei critical assessment bringen?}
 
 % ===========================================================================
 \section{Main Result}
@@ -254,23 +353,180 @@ Overall, we consider the empirical strategy of Begley and Srinivasan (2022) to b
 
 \instr{This part should include your extension. Test whether the main conclusion continues to hold when you change something the authors did not change. Discuss the extension in theory (as above briefly describe your empirical strategy and assumptions) and show us your main result.}
 
-% Your text
+
+While Begley and Srinivasan (2022) show that small banks 
+compensate for the retreat of the Big4, their baseline 
+specification assumes a common substitution coefficient 
+across counties. Our extension investigates whether this 
+effect varies with local market characteristics, specifically 
+market concentration (HHI), per capita income and the share 
+of individuals with a FICO score below 660 (Subprime Share).
+
+This question is particularly relevant in the context of 
+the financial crisis, which was accompanied by income losses, 
+financial distress and tighter lending standards. Small banks 
+may have played a particularly important role in economically 
+disadvantaged regions due to their local knowledge and 
+relationship-based lending.
+
+\paragraph{Empirical Strategy}
+
+We extend the original OLS specification by dividing counties 
+into two groups based on the median of each county 
+characteristic. We use characteristics measured in 2008 
+rather than 2015 to mitigate potential post-treatment bias. 
+We retain the original control variables and state fixed 
+effects and cluster standard errors at the MSA level.
+
+First, we estimate separate regressions for the low and high 
+groups to examine whether the original substitution effect 
+persists across different local market conditions. Second, 
+we estimate the following interaction model for each county 
+characteristic:
+
+\begin{equation}
+\begin{aligned}
+Y_i = {} & \alpha + \beta_1 Big4Growth_i 
++ \beta_2 High_i \\
+& + \beta_3 (Big4Growth_i \times High_i) \\
+& + \gamma' W_i + \delta_s + \varepsilon_i
+\end{aligned}
+\end{equation}
+
+where $Y_i$ denotes small bank lending growth, 
+$Big4Growth_i$ denotes Big4 lending growth, and $High_i$ 
+is an indicator equal to one if the respective county 
+characteristic exceeds its median. $W_i$ represents the 
+original control variables and $\delta_s$ denotes state 
+fixed effects.
+
+The interaction coefficient $\beta_3$ captures the 
+difference in the substitution coefficient between the 
+high and low groups within the pooled model. We test 
+the following hypotheses:
+
+\begin{equation}
+H_0: \beta_3 = 0
+\qquad \text{vs.} \qquad
+H_1: \beta_3 \neq 0
+\end{equation}
+
+\paragraph{Results}
 
 \begin{table}[htbp]
-  \centering
-  \caption{[Title]}
-  \label{tab:ext}
-  [Insert table here]
+\centering
+\caption{Heterogeneity in the Substitution Effect}
+\label{tab:heterogeneity}
+\small
 
-  \tablenotes{[What is estimated in each column; standard errors; significance
-  levels.]}
+\begin{tabular}{lccc}
+\toprule
+ & HHI & Income & Subprime Share \\
+ & (1) & (2) & (3) \\
+\midrule
+
+Low Group 
+& $-0.7173^{***}$ 
+& $-0.7975^{***}$ 
+& $-0.5101^{***}$ \\
+& (0.1028) & (0.0697) & (0.0907) \\[0.2cm]
+
+High Group 
+& $-0.6542^{***}$ 
+& $-0.5031^{***}$ 
+& $-0.8312^{***}$ \\
+& (0.0890) & (0.1059) & (0.0699) \\[0.2cm]
+
+Interaction 
+& $0.0671$ 
+& $0.2183^{**}$ 
+& $-0.2354^{**}$ \\
+& (0.0961) & (0.1010) & (0.1101) \\
+
+\midrule
+
+Interaction p-value 
+& 0.4850 & 0.0307 & 0.0325 \\
+
+Adjusted p-value 
+& 1.0000 & 0.0921 & 0.0975 \\
+
+County Controls 
+& Yes & Yes & Yes \\
+
+State Fixed Effects 
+& Yes & Yes & Yes \\
+
+Observations 
+& 2,983 & 2,983 & 2,983 \\
+
+\bottomrule
+\end{tabular}
+
+\vspace{0.2cm}
+
+\begin{minipage}{0.95\textwidth}
+\footnotesize
+\textit{Notes:} The dependent variable is small bank 
+lending growth. Low and High Group coefficients are 
+obtained from separate subsample regressions, while 
+interaction coefficients are obtained from pooled 
+interaction regressions. Standard errors clustered at 
+the MSA level are reported in parentheses. 
+Observations refer to the full sample.
+$^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$, 
+based on unadjusted p-values. Adjusted p-values are 
+calculated using the Bonferroni correction for three 
+interaction tests.
+\end{minipage}
+
 \end{table}
+
+Table \ref{tab:heterogeneity} shows that the substitution 
+coefficient remains negative and statistically significant 
+across all six subsamples, supporting the main conclusion 
+of Begley and Srinivasan (2022).
+
+While we find no statistically significant heterogeneity 
+with respect to market concentration ($p=0.485$), the 
+positive interaction coefficient for income (0.2183) 
+indicates a weaker substitution effect in higher-income 
+counties. In contrast, the negative interaction coefficient 
+for Subprime Share ($-0.2354$) indicates a stronger 
+substitution effect in counties with lower creditworthiness. 
+Both interaction coefficients are statistically significant 
+at the unadjusted 5\% level.
+
+\paragraph{Economic Interpretation and Limitations}
+
+Our results provide suggestive evidence that small banks 
+may play a particularly important role in maintaining 
+mortgage credit provision in economically disadvantaged 
+regions. These findings are economically plausible in 
+the context of the financial crisis. Small banks may 
+benefit from their local knowledge and relationship-based 
+lending, allowing them to serve markets in which access 
+to credit is more limited.
+
+However, neither interaction coefficient remains 
+statistically significant at the 5\% level after applying 
+the Bonferroni correction. Furthermore, income and 
+creditworthiness may be correlated, and our separate 
+interaction models do not identify their independent 
+contributions to effect heterogeneity. Since our extension 
+relies on OLS estimation, the results should be interpreted 
+as conditional associations rather than causal effects.
+
+Overall, our findings support the main conclusion of 
+Begley and Srinivasan (2022) at the OLS level while 
+highlighting potential differences across local markets.
+
 
 \subsection{Ideal empirical strategy}
 
 \instr{Please describe the best empirical design you could implement if there were no restrictions on data availability (or on money and ethics, in the case of an experiment).}
 
-% Your text
+1. choose random counties and implement cap on lending volume for the big 4 in absence of a crisis (which has a demand driven effect through potential distrust/ lower liquidity) and assess the subsequent growth of small banks. With a counterfactual group and a given point of time of the cap implementation: possible to do a diff-in-diff 
 
 % ===========================================================================
 \section{Conclusion}

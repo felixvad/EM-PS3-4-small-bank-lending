@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1795256502.92341 "/Users/liviahollenstein/PS3-4/EM_PS3-4_22705933_JonathanPerlberger_22718712_LiviaHollenstein_22703540_FelixVadakumchery/Problem_Set_3_4_Template.tex" "Problem_Set_3_4_Template.pdf" "Problem_Set_3_4_Template" 1795256503.69369 0
-  "/Users/liviahollenstein/PS3-4/EM_PS3-4_22705933_JonathanPerlberger_22718712_LiviaHollenstein_22703540_FelixVadakumchery/Problem_Set_3_4_Template.tex" 1795256502.67691 19020 50df4d51ebacbae75b487d8118eba0b2 ""
+["pdflatex"] 1795972105.43814 "/Users/liviahollenstein/PS3-4/EM_PS3-4_22705933_JonathanPerlberger_22718712_LiviaHollenstein_22703540_FelixVadakumchery/Problem_Set_3_4_Template.tex" "Problem_Set_3_4_Template.pdf" "Problem_Set_3_4_Template" 1795972106.13516 0
+  "/Users/liviahollenstein/PS3-4/EM_PS3-4_22705933_JonathanPerlberger_22718712_LiviaHollenstein_22703540_FelixVadakumchery/Problem_Set_3_4_Template.tex" 1795972104.50046 35021 de0730591dc4cf3660e13c615e120965 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -124,9 +124,9 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1795098670 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1795098600 3636778 85eea5f1792de38ef99e72f6e6645633 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "Problem_Set_3_4_Template.aux" 1795256503.62071 4526 586cfe18efebf15216705f213c25d65a "pdflatex"
-  "Problem_Set_3_4_Template.out" 1795256503.62127 3731 acfb4ed5ad4fc8aae231b61b6202bc2f "pdflatex"
-  "Problem_Set_3_4_Template.tex" 1795256502.67691 19020 50df4d51ebacbae75b487d8118eba0b2 ""
+  "Problem_Set_3_4_Template.aux" 1795972106.06908 5345 1743c4b34caf60f963a45c230e1f578c "pdflatex"
+  "Problem_Set_3_4_Template.out" 1795972106.06971 3882 ad01ecc08746bd28b4001c9a1c619708 "pdflatex"
+  "Problem_Set_3_4_Template.tex" 1795972104.50046 35021 de0730591dc4cf3660e13c615e120965 ""
   (generated)
   "Problem_Set_3_4_Template.aux"
   "Problem_Set_3_4_Template.log"
