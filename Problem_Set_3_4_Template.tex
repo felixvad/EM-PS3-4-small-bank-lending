@@ -178,14 +178,16 @@ county in its state fixed effect, which leaves 2,983 counties.
   $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}
 \end{table}
 
-Table~\ref{tab:main} shows that our estimates are identical to the published ones. All
-twelve coefficients agree to the third decimal, and so do the number of observations,
-the $R^2$ and the first-stage $F$-statistic. The paper reports $p$-values rather than
-standard errors, but the significance levels are the same. The match is exact because
-we use the same processed data and the same small-sample correction for clustered
-standard errors as Stata's \texttt{reghdfe}. This confirms the estimation, but not the
-data construction: lender classification, growth variables and winsorization come from
-the authors, and checking them would require rebuilding the sample from raw HMDA.
+Table~\ref{tab:main} matches the paper exactly:\footnote{We compare our estimates with
+the December 2021 working paper version (SSRN 3317672). The authors' replication package
+was published with the 2022 journal article and reproduces these numbers exactly, so we
+take the published Tables 4 and 5 to be identical.} all twelve coefficients agree to the
+third decimal, as do $N$, the $R^2$ and the first-stage $F$. The paper reports
+$p$-values instead of standard errors, but the significance levels are the same. The
+match is exact because we use the same processed data and the same small-sample
+correction for clustered standard errors as Stata's \texttt{reghdfe}. It confirms the
+estimation, not the data construction: lender classification, growth variables and
+winsorization come from the authors and could only be checked from raw HMDA.
 
 \begin{figure}[htbp]
   \centering
@@ -211,34 +213,27 @@ disappears (8.0 versus 6.1 pp).
 
 \subsection{Interpretation}
 
-The coefficients are negative because the Big4 retreat is measured as negative growth:
-the more Big4 lending fell in a county, the more the other lenders grew there. The OLS
-estimate for small banks is $-0.659$, so a county in which Big4 lending fell by 10 pp
-more saw small-bank lending grow by about 6.6 pp more. One standard deviation of Big4
-growth is 8.6 pp, so a one-standard-deviation larger retreat goes with roughly 5.7 pp
-more small-bank growth. This is large compared with the average growth of small banks
-over the period, which was only 1.5 pp. Shadow banks ($-0.130$) and fintech lenders
-($-0.047$) also respond, but much less: for every Big4 loan that disappears, small banks
-add about 0.66 loans, shadow banks 0.13 and fintech lenders 0.05; the other bank
-classes barely respond. The non-Big4 coefficients sum to $-0.88$, so other
-lenders replace close to nine in ten of the lost Big4 loans, and about three quarters
-of this replacement comes from small banks.
+The coefficients are negative because the Big4 retreat is negative growth: the more
+Big4 lending fell in a county, the more the other lenders grew. For small banks
+($-0.659$), a 10 pp larger Big4 decline goes with 6.6 pp more growth. A
+one-standard-deviation larger retreat (8.6 pp) thus adds about 5.7 pp, against an
+average small-bank growth of only 1.5 pp. Per lost Big4 loan, small banks add 0.66
+loans, shadow banks 0.13 and fintech lenders 0.05; the other bank classes barely
+respond. The non-Big4 coefficients sum to $-0.88$: other lenders replace close to nine
+in ten lost Big4 loans, three quarters of them through small banks.
 
-These results answer the question in the title of the paper. At the national level,
-Figure~\ref{fig:main}(a) suggests that nonbanks took over the Big4's market. At the
-county level, the picture is different. Shadow banks and fintech lenders grew quickly
-almost everywhere, and their growth depends only weakly on how much the Big4 withdrew
-from a given county. Small banks, in contrast, grew where the Big4 left and shrank where
-the Big4 stayed. The local gap left by the Big4 was therefore filled mainly by small
-banks, not by fintech lenders. The authors interpret this as a supply effect:
-post-crisis regulation and litigation weighed mostly on the four largest banks, and
-small banks, which were much less affected, expanded into the markets they left.
+This answers the paper's title question. Nationally, Figure~\ref{fig:main}(a) suggests
+that nonbanks took over the Big4's market. Locally, shadow banks and fintech lenders grew
+almost everywhere, largely independent of the Big4 retreat, while small banks grew where
+the Big4 left and shrank where it stayed. The local gap was filled mainly by small banks,
+not by fintech lenders. The authors read this as a supply effect: post-crisis regulation
+and litigation hit the four largest banks, and the less affected small banks expanded
+into the markets they left.
 
-The IV estimates in Panel B point in the same direction but are larger in absolute
-value for every lender class; for small banks the coefficient rises from $-0.659$ to
-$-0.884$, and the ranking of the lender classes stays the same. The authors read this
-as evidence that OLS is biased towards zero, for example through local demand shocks
-that lower lending by all lenders at once.
+The IV estimates in Panel B point the same way but are larger for every lender class
+(small banks: $-0.884$ against $-0.659$), with the same ranking. The authors take this as
+evidence that OLS is biased towards zero, e.g.\ by local demand shocks that lower
+lending by all lenders.
 
 % ===========================================================================
 \section{Critical Evaluation}\label{sec:eval}
@@ -340,15 +335,17 @@ share it is stronger: $-0.831$ against $-0.510$ (interaction $-0.235$, $p = 0.03
 After the Bonferroni correction, both interactions are only significant at the 10\%
 level ($p = 0.094$ and $0.099$).
 
-\textit{Interpretation and limitations.} The results suggest that small banks were most
-important as a replacement for the Big4 in poorer counties and in counties with weaker
-borrowers, which fits the idea that they rely on local knowledge and relationship
-lending. The evidence is suggestive. Income and the subprime share are strongly
-correlated, so the two splits may capture the same heterogeneity, and the median split
-discards information. The extension also uses OLS and inherits the threats discussed in
-Section~\ref{sec:eval}, so $\beta_3$ measures conditional associations, not causal
-effects. A next step would be to instrument both Big4 growth and the interaction, as
-the authors do in their Table 6.
+\textit{Interpretation, strengths and limitations.} Small banks appear to matter most as
+a replacement for the Big4 in poorer counties and in counties with weaker borrowers,
+consistent with lending based on local knowledge and relationships. The extension has
+three strengths: it keeps the paper's data, controls, fixed effects and clustering, so
+any difference comes only from the split; the split variables are measured in 2008,
+before the outcome; and the Bonferroni adjustment accounts for running three tests. Its
+limits: income and the subprime share are correlated ($\rho = -0.51$), so the two
+splits may capture the same heterogeneity; the median split discards information; and
+as an OLS design it inherits the threats in Section~\ref{sec:eval}, so $\beta_3$ is a
+conditional association, not a causal effect. Instrumenting both Big4 growth and the
+interaction, as the authors do in their Table 6, would address the last point.
 
 \subsection{Ideal empirical strategy}
 
