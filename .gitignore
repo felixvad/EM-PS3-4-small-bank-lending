@@ -1,0 +1,10 @@
+data/raw/LenderCountyYear_2008_2015.dta
+__pycache__/
+*.pyc
+.DS_Store
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz

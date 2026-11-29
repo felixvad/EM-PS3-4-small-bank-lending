@@ -1,0 +1,4 @@
+pandas==3.0.5
+pyfixest==0.70.0
+matplotlib==3.11.2
+pyarrow
