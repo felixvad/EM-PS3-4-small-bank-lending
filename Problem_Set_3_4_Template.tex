@@ -133,15 +133,118 @@ encourage balance sheet lending. Overall, the findings suggest that small banks 
 
 \subsection{Threats to internal validity}
 
-\instr{Focus on the threat(s) to internal validity you consider most important. You can prepare this section with Worksheet~A.4 and Appendix~B.1.}
+\instr{Focus on the threat(s) to internal validity you consider most important. You can prepare this section with Worksheet~A.4 and Appendix~B.1.\\ \\}
 
-% Your text
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{2.3cm} p{3.4cm} p{2.2cm} p{3.2cm} p{2.5cm}}
+\hline
+Threat &
+Potential mechanism in this paper &
+Direction of bias &
+Addressed by the authors &
+Convincing? \\
+\hline
+
+Omitted variable(s) &
+Unobserved local mortgage demand shocks affecting both 
+Big4 and small bank lending growth. &
+Likely upward; underestimation of substitution effect. &
+County-level controls, state fixed effects and IV estimation. &
+Partially; unobserved local factors may remain. \\[0.3cm]
+
+Reverse causality &
+Simultaneous lending decisions; expansion of small 
+banks potentially displacing the Big4. &
+Potentially downward; overestimation of substitution effect. &
+IV estimation using initial Big4 market share 
+and lawsuit exposure. &
+Conditional on instrument validity. \\[0.3cm]
+
+Measurement error &
+-- &
+-- &
+-- &
+-- \\[0.3cm]
+
+Sample selection &
+-- &
+-- &
+-- &
+-- \\[0.3cm]
+
+Other: Violation of IV assumptions &
+Initial Big4 market share correlated with unobserved 
+local characteristics; potential alternative channels 
+of lawsuit exposure. &
+Ambiguous. &
+Alternative instruments, lagged market shares 
+(2002 and 2005), controls and robustness checks. &
+Relatively convincing, but instrument validity 
+cannot be conclusively established. \\
+
+\hline
+\end{tabular}
+\end{table} 
+\textbf{Omitted Variable Bias}
+\begin{itemize}
+    \item Unobserved county-specific mortgage demand shocks.
+    \item Correlation with both Big4 and small bank lending growth.
+    \item Potential upward bias: underestimation of the substitution effect.
+    \item Addressed through county-level controls, state fixed effects and IV estimation.
+    \item Unobserved local economic conditions may remain.
+\end{itemize}
+
+\textbf{Reverse Causality}
+\begin{itemize}
+    \item Simultaneous lending decisions of both bank groups.
+    \item Expansion of small banks potentially causing the Big4 retreat.
+    \item Ambiguous causal direction in the OLS regression.
+    \item Potential downward bias: overestimation of the substitution effect.
+    \item Addressed through IV estimation.
+    \item Credibility depends on instrument validity.
+\end{itemize}
+
+\textbf{Validity of Instrumental Variables}
+\begin{itemize}
+    \item Strong instrument relevance, supported by high first-stage F-statistics.
+    \item Potential violation of instrument exogeneity and the exclusion restriction.
+    \item Initial Big4 market shares potentially correlated with persistent local economic characteristics.
+    \item Lawsuits potentially affecting borrower preferences through alternative channels.
+    \item Ambiguous direction of bias.
+    \item Similar results across alternative instruments and robustness checks.
+    \item Instrument validity cannot be conclusively established.
+\end{itemize}
+
+\textbf{Overall Assessment}
+\begin{itemize}
+    \item Comprehensive and generally convincing empirical strategy.
+    \item Explicit consideration of potential endogeneity.
+    \item Strong first-stage results.
+    \item Consistent findings across alternative instruments.
+    \item Remaining uncertainty regarding the validity of the exclusion restrictions.
+    \item Plausible but not conclusively established causal interpretation.
+\end{itemize}
+
+\textbf{Additional Limitation: Effect Heterogeneity}
+\begin{itemize}
+    \item Common substitution coefficient across counties in the baseline specification.
+    \item Potential heterogeneity across local market characteristics.
+    \item Market concentration (HHI), income and creditworthiness included as control variables.
+    \item No explicit investigation of their moderating effects on small bank substitution.
+    \item Average substitution effect potentially concealing substantial regional differences.
+    \item Potential implications for competition, regional inequality and financial inclusion.
+    \item Extension through interaction terms between Big4 lending growth and local market characteristics.
+    \item Effect heterogeneity is a limitation of the baseline specification, but not necessarily a threat to internal validity.
+\end{itemize}
+
 
 \subsection{Overall assessment}
 
 \instr{What do you think about the overall validity of the paper? Three or four sentences are enough.}
 
-% Your text
+Overall, we consider the empirical strategy of Begley and Srinivasan (2022) to be convincing, as the authors explicitly address the main threats to internal validity through instrumental variable estimation and extensive robustness checks. Although some uncertainty regarding the validity of the exclusion restrictions remains, the consistency of the results across different specifications strengthens the credibility of their findings. However, the baseline specification does not explicitly account for potential heterogeneity in the substitution effect across local market characteristics. Our extension therefore focuses on whether the main conclusion continues to hold across counties with different levels of market concentration, income and creditworthiness.
 
 % ===========================================================================
 \section{Extension and Robustness}
