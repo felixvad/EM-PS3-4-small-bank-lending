@@ -81,6 +81,7 @@ def figure1():
     fig.savefig(FIG / "fig1_aggregate_shares.png", dpi=200)
     print("Figure 1 shares (%):\n", agg.loc[[2008, 2015]].round(1).rename(
         columns={c: l for c, l, _ in CLASSES}).T)
+    return agg
 
 
 def figure3():
@@ -113,8 +114,56 @@ def figure3():
     fig.savefig(FIG / "fig3_quintile_growth.png", dpi=200)
     print("Figure 3 quintile means (pps):\n", m.round(1).rename(
         columns={c: l for c, l, _ in CLASSES}))
+    return m
+
+
+def combined(agg, m):
+    """Both panels in one full-width figure for the report (Figure 1 there)."""
+    fs = 7.5
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.0),
+                               gridspec_kw={"width_ratios": [1.05, 1]})
+    # Panel (a): national shares; 2015 values + names at the right end
+    for code, label, col in reversed(CLASSES):
+        a.plot(agg.index, agg[code], color=col, lw=1.6, solid_capstyle="round")
+    end = spread_labels([agg[c].iloc[-1] for c, _, _ in CLASSES], 2.2)
+    for (code, label, col), ye in zip(CLASSES, end):
+        tc = "#191919" if col != GREY else "#666666"
+        a.text(agg.index[-1] + 0.15, ye, f"{agg[code].iloc[-1]:.0f}% {label}",
+               ha="left", va="center", fontsize=fs, color=tc)
+    a.set_xlim(2007.6, 2019.6)
+    a.spines["bottom"].set_bounds(2008, 2015)
+    a.set_xticks(range(2008, 2016, 1))
+    a.set_xticklabels([str(y) if y % 2 == 0 else "" for y in range(2008, 2016)])
+    a.set_ylim(0, 42)
+    a.spines["left"].set_bounds(0, 40)
+    a.set_ylabel("Share of originations (%)", fontsize=fs + 0.5)
+    a.set_title("(a) National origination shares", fontsize=fs + 1, loc="left")
+    # Panel (b): quintile means
+    x = m["1"]
+    b.axhline(0, color="#999999", lw=0.7)
+    for code, label, col in reversed(CLASSES[1:]):
+        b.plot(x, m[code], color=col, lw=1.6, marker="o", ms=3.5,
+               markeredgecolor="white", markeredgewidth=0.8)
+    yl = spread_labels([m[c].iloc[-1] for c, _, _ in CLASSES[1:]], 1.4)
+    for (code, label, col), y in zip(CLASSES[1:], yl):
+        b.text(x.iloc[-1] + 0.8, y, label, va="center", fontsize=fs,
+               color="#191919" if col != GREY else "#666666")
+    b.set_xlim(x.min() - 1.5, x.max() + 13)
+    b.spines["bottom"].set_bounds(-35, -5)
+    b.set_xticks(range(-35, -4, 5))
+    b.set_xlabel("Big4 growth, quintile mean (pp)", fontsize=fs + 0.5)
+    b.set_ylabel("Lender-class growth (pp)", fontsize=fs + 0.5)
+    b.set_title("(b) County growth by quintile of Big4 growth", fontsize=fs + 1, loc="left")
+    for ax in (a, b):
+        ax.tick_params(labelsize=fs)
+        ax.grid(axis="y", color="#e6e6e6", lw=0.5)
+        ax.set_axisbelow(True)
+    fig.tight_layout(w_pad=1.5)
+    fig.savefig(FIG / "fig_main_combined.pdf")
+    fig.savefig(FIG / "fig_main_combined.png", dpi=200)
 
 
 if __name__ == "__main__":
-    figure1()
-    figure3()
+    agg = figure1()
+    m = figure3()
+    combined(agg, m)

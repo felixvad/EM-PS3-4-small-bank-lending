@@ -1,0 +1,493 @@
+% ---------------------------------------------------------------------------
+% Problem Set 3: Replication Report, Empirical Methods (UZH, HS 2026)
+% Compile from the repository root so that output/ paths resolve.
+% ---------------------------------------------------------------------------
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.25}
+% Let floats share pages with text instead of leaving gaps
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+
+% --- Instructions (switched off for submission) -----------------------------
+\newif\ifshowinstr
+\showinstrfalse
+\newcommand{\instr}[1]{\ifshowinstr{\leavevmode\color{gray}\itshape\small [#1]\par}\fi}
+
+% --- Table notes -----------------------------------------------------------
+\newcommand{\tablenotes}[1]{\par\vspace{4pt}{\footnotesize\textit{Notes:} #1\par}}
+
+\title{Replication of Begley \& Srinivasan (2022):\\ Small Bank Lending in the Era of Fintech and Shadow Banks: A Sideshow?}
+\author{Livia Hollenstein (22718712), Jonathan Perlberger (22705933),\\ Felix Vadakumchery (22703540)\\[8pt]
+\small Replication package: {\footnotesize\url{https://github.com/felixvad/EM-PS3-4-small-bank-lending/tree/main}}\\
+\small Run \texttt{main.py} to reproduce all tables and figures; the README lists the data sources,\\
+\small the folder structure and which script produces which output.}
+\date{\vspace{-1.5em}}
+
+\begin{document}
+\maketitle
+
+% ===========================================================================
+\section{Introduction}
+% ===========================================================================
+
+Since the financial crisis of 2008, the US mortgage market has changed considerably.
+Between 2008 and 2015, nonbank lenders, i.e.\ fintech lenders and shadow banks,
+increased their share of mortgage originations from 21\% to 46\%, while the share of
+the four largest US banks (Big4) fell from 33\% to 12\%. Small banks held their
+position, and their share even rose slightly, from 16\% to 19\%. Begley and Srinivasan
+(2022) ask why small banks remained competitive despite tighter regulation and growing
+competition from nonbanks. They focus on two supply shocks. The first is the regulatory
+burden that fell disproportionately on the Big4 after the crisis, including higher
+capital requirements, stress tests and mortgage-related lawsuits. The second concerns
+the guarantee fees (g-fees) charged by the government-sponsored enterprises (GSEs)
+Fannie Mae and Freddie Mac: the removal of fee discounts for large lenders reduced
+their funding advantage over small banks. Using county-level regressions and an
+instrumental variables (IV) approach on HMDA mortgage data for 2008--2015, the authors
+find that small banks expand their lending where the Big4 withdraw, in particular
+through loans held on their own balance sheet. The removal of g-fee discounts also
+allows small banks to increase their GSE lending, while higher overall g-fees
+encourage balance-sheet lending.
+
+We replicate the main county-level result, the response of each lender class to the
+Big4 retreat (Tables 4 and 5), and two of the paper's figures; starting from the authors' processed
+data, our Python code reproduces all coefficients exactly.
+In the critical evaluation we argue that the IV estimates are hard to reconcile with
+pure substitution, as they imply that other lenders replaced 136\% of the lost Big4
+lending. Our extension asks whether the substitution effect differs across local
+markets. It is present in all subsamples, but it is weaker in high-income counties
+and stronger in counties with a high subprime share.
+
+% ===========================================================================
+\section{Data and Methodology}
+% ===========================================================================
+
+\subsection{Data}
+
+Mortgage originations come from the Loan Application Register of the Home Mortgage
+Disclosure Act (HMDA). The authors include all originated home purchase and
+refinancing loans and measure lending by the number of loans rather than their
+amount. Avery's HMDA Lender File links lenders to their ultimate parent company.
+Nonbanks are mortgage originators that do not take deposits; following Buchak et al.\
+(2018), they are split into fintech lenders, whose application process is almost
+entirely online, and shadow banks. All lenders are grouped into seven lender classes:
+the Big4 (Bank of America, Citi, JPMorgan, Wells Fargo), large banks (assets between
+\$50 billion and \$1 trillion), intermediate banks (\$10--50 billion), small banks
+(below \$10 billion), credit unions, shadow banks and fintech lenders. The data are
+aggregated to a lender class $\times$ county panel for 2008--2015 and merged with
+county demographics from the Census and house prices from the FHFA. We use the
+processed county files from the authors' replication package (Begley, 2022), which
+already contain the lender-class growth rates and the county controls.
+
+\subsection{Empirical strategy}
+
+The authors study how other lenders respond to the retreat of the Big4. For each lender
+class $LC$, they regress county-level lending growth on Big4 lending growth:
+\begin{equation}\label{eq:ols}
+  \text{Growth}^{LC}_{c} = \phi\,\text{Growth}^{Big4}_{c} + \zeta_{s(c)} + \Gamma' X_{c} + \varepsilon_{c},
+\end{equation}
+where $\text{Growth}^{LC}_{c} = 100 \times (\text{Orig}^{LC}_{c,2015} - \text{Orig}^{LC}_{c,2008}) / \text{Orig}^{All}_{c,2008}$
+is the change in the number of loans originated by lender class $LC$ in county $c$,
+in percentage points of all 2008 originations in the county. $\zeta_{s(c)}$ are state
+fixed effects, which absorb state-level differences such as the legal environment.
+$X_c$ contains 2008 county demographics (population, minority share, per capita
+income, median age, subprime share), house price growth, the local banking market
+(deposit HHI, number of banks and of nonbank lenders) and the bank share of 2008
+mortgage lending as a proxy for the demand for banking services. Standard errors are clustered at the MSA level, since neighboring
+counties are economically linked and their shocks are likely to be correlated.
+
+\textit{Assumptions.} OLS requires a linear model without perfect multicollinearity and
+conditional mean independence: given the fixed effects and controls, Big4 growth must
+be uncorrelated with the error term. Because the outcome is a change over time, county
+characteristics with a constant effect on the level of lending drop out.
+
+\textit{IV.} To deal with remaining endogeneity, the authors estimate the model by
+two-stage least squares:
+\begin{align}
+  \text{Growth}^{Big4}_{c} &= \theta\,\text{Share}^{Big4}_{c,2008} + \zeta_{s(c)} + \Gamma' X_{c} + \eta_{c}, \label{eq:fs}\\
+  \text{Growth}^{LC}_{c} &= \psi\,\widehat{\text{Growth}}^{Big4}_{c} + \xi_{s(c)} + \Lambda' X_{c} + \epsilon_{c}. \label{eq:ss}
+\end{align}
+The main instrument is the Big4 share of county originations in 2008, which is
+predetermined and measures how much room the Big4 had to withdraw. A second instrument
+measures county exposure to post-crisis lawsuit penalties, constructed by weighting
+each Big4 bank's penalties with its 2008 county origination share. Both instruments
+have a strong first stage, with $F$-statistics of 2,670 and 957. The IV approach
+requires (1) relevance, which the first-stage $F$-statistics support, (2) exogeneity,
+i.e.\ the instrument is uncorrelated with unobserved determinants of other lenders'
+growth, and (3) the exclusion restriction, i.e.\ the instrument affects other lenders'
+growth only through Big4 growth. The authors support (2) and (3) with the controls,
+the 2002 and 2005 Big4 shares as alternative instruments, and similar results across
+instruments: a 10 pp larger Big4 decline goes with 8.8 pp (2008 share) and 9.7 pp
+(lawsuit exposure) more small-bank growth, against 6.6 pp in OLS.
+
+% ===========================================================================
+\section{Main Result}
+% ===========================================================================
+
+\subsection{Replication}
+
+We replicate the OLS estimates of equation~\eqref{eq:ols} in Table 4 and the IV
+estimates of equations~\eqref{eq:fs}--\eqref{eq:ss} in Table 5 (Panel A) of the paper,
+together with its Figures 1 and 3, for all six lender classes. Because every lender
+class is scaled by the same denominator, $\phi$ tells us how many additional loans a
+lender class originates for every loan the Big4 no longer make.
+
+We start from the authors' processed county data and re-estimate the models in Python
+with \texttt{pyfixest} instead of Stata. Some steps are only implicit in the Stata code
+and had to be reconstructed: \texttt{absorb(state)} refers to state fixed effects, the
+controls written as \texttt{L7.x} are the 2008 values of each variable, and the sample
+is restricted to counties with at least ten originations. Of the 3,048 counties that
+pass this filter, 64 have missing controls and Washington, D.C.\ drops out as the only
+county in its state fixed effect, which leaves 2,983 counties.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lender-class growth and the Big4 retreat, 2008--2015}
+  \label{tab:main}
+  \resizebox{\textwidth}{!}{\input{output/tables/table4_5_replication.tex}}
+  \tablenotes{Replication of Table 4 and Table 5 (Panel A) in Begley and Srinivasan
+  (2022). Each column regresses the 2008--2015 county lending growth of one lender class
+  on 2008--2015 county Big4 lending growth (both in pp of 2008 county originations,
+  winsorized at the 1st and 99th percentiles). Panel A: OLS, eq.~\eqref{eq:ols}. Panel B:
+  2SLS with the 2008 county Big4 origination share as instrument, eqs.~\eqref{eq:fs}--\eqref{eq:ss}
+  (first-stage $F = 2{,}670$). All regressions include state fixed effects and the
+  controls listed in Section 2.2. Standard errors clustered by MSA in parentheses; the
+  paper's estimates in brackets (the paper reports $p$-values instead of standard errors).
+  $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\end{table}
+
+Table~\ref{tab:main} shows that our estimates are identical to the published ones. All
+twelve coefficients agree to the third decimal, and so do the number of observations,
+the $R^2$ and the first-stage $F$-statistic. The paper reports $p$-values rather than
+standard errors, but the significance levels are the same. The match is exact because
+we use the same processed data and the same small-sample correction for clustered
+standard errors as Stata's \texttt{reghdfe}. This confirms the estimation, but not the
+data construction: lender classification, growth variables and winsorization come from
+the authors, and checking them would require rebuilding the sample from raw HMDA.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{output/figures/fig_main_combined.pdf}
+  \caption{Lender-class market shares and the local response to the Big4 retreat}
+  \label{fig:main}
+  \tablenotes{Panel (a) replicates Figure 1 and panel (b) Figure 3 in Begley and
+  Srinivasan (2022). Panel (a) shows each lender class's share of all US mortgage
+  originations (loan counts). Panel (b) sorts counties into quintiles of 2008--2015 Big4
+  growth and plots the mean growth of each lender class against the mean Big4 growth in
+  each quintile, in pp of 2008 county originations.}
+\end{figure}
+
+Figure~\ref{fig:main} reproduces the two figures that motivate the regressions, and
+both match the paper. Panel (a) shows the national picture: the Big4 share fell from
+32.9\% to 12.0\%, while shadow banks grew from 20.1\% to 36.9\%, fintech lenders from
+1.3\% to 9.5\% and small banks from 16.4\% to 19.0\%. Panel (b) turns to the
+county level. In the fifth of counties where the Big4 retreated most (average Big4
+growth of $-33.6$ pp), small-bank lending grew by 9.0 pp; in the fifth where the
+retreat was smallest ($-9.0$ pp), it fell by 5.8 pp. For shadow banks the gap between
+the same two groups is smaller (12.2 versus 5.6 pp), and for fintech lenders it almost
+disappears (8.0 versus 6.1 pp).
+
+\subsection{Interpretation}
+
+The coefficients are negative because the Big4 retreat is measured as negative growth:
+the more Big4 lending fell in a county, the more the other lenders grew there. The OLS
+estimate for small banks is $-0.659$, so a county in which Big4 lending fell by 10 pp
+more saw small-bank lending grow by about 6.6 pp more. One standard deviation of Big4
+growth is 8.6 pp, so a one-standard-deviation larger retreat goes with roughly 5.7 pp
+more small-bank growth. This is large compared with the average growth of small banks
+over the period, which was only 1.5 pp. Shadow banks ($-0.130$) and fintech lenders
+($-0.047$) also respond, but much less: for every Big4 loan that disappears, small banks
+add about 0.66 loans, shadow banks 0.13 and fintech lenders 0.05; the other bank
+classes barely respond. The non-Big4 coefficients sum to $-0.88$, so other
+lenders replace close to nine in ten of the lost Big4 loans, and about three quarters
+of this replacement comes from small banks.
+
+These results answer the question in the title of the paper. At the national level,
+Figure~\ref{fig:main}(a) suggests that nonbanks took over the Big4's market. At the
+county level, the picture is different. Shadow banks and fintech lenders grew quickly
+almost everywhere, and their growth depends only weakly on how much the Big4 withdrew
+from a given county. Small banks, in contrast, grew where the Big4 left and shrank where
+the Big4 stayed. The local gap left by the Big4 was therefore filled mainly by small
+banks, not by fintech lenders. The authors interpret this as a supply effect:
+post-crisis regulation and litigation weighed mostly on the four largest banks, and
+small banks, which were much less affected, expanded into the markets they left.
+
+The IV estimates in Panel B point in the same direction but are larger in absolute
+value for every lender class; for small banks the coefficient rises from $-0.659$ to
+$-0.884$, and the ranking of the lender classes stays the same. The authors read this
+as evidence that OLS is biased towards zero, for example through local demand shocks
+that lower lending by all lenders at once.
+
+% ===========================================================================
+\section{Critical Evaluation}\label{sec:eval}
+% ===========================================================================
+
+\subsection{Threats to internal validity}
+
+\textit{Omitted variables.} The main concern is unobserved local demand, and the sign of
+the bias depends on the shock. Local economic strength $w$ raises small-bank growth
+($\gamma>0$) and is positively correlated with Big4 growth, so the OVB formula gives an
+upward bias, towards zero: OLS understates substitution, which is the authors' reading
+of IV $>$ OLS. If instead borrowers lost trust in the Big4 after the foreclosure
+scandals and switched to local banks, $w$ raises small-bank growth but is negatively
+correlated with Big4 growth, which biases $\hat\phi$ away from zero. Controls and state
+fixed effects do not absorb either kind of shock within a state.
+
+\textit{Reverse causality.} Small banks that expand for their own reasons can take
+customers from the Big4. Big4 growth would then fall because small banks grow, which
+again makes $\hat\phi$ more negative than the true effect.
+
+\textit{Validity of the instrument.} The 2008 Big4 share is not randomly assigned: it is
+higher in larger, richer and more urban counties and concentrated in some regions. If
+these counties also had stronger mortgage demand after 2008, the instrument violates
+the exclusion restriction. Our replication offers a direct check. Since all growth
+rates share the same denominator, the lender-class coefficients add up to the effect
+of Big4 growth on total county lending. In OLS the non-Big4 coefficients sum to
+$-0.88$, so a Big4 retreat is mostly but not fully offset, and total lending growth is
+unrelated to Big4 growth (coefficient 0.082, s.e.\ 0.117). In the IV, the coefficients
+sum to $-1.36$: other lenders would add 1.36 loans for every Big4 loan that disappears.
+Regressing total lending growth on instrumented Big4 growth gives $-0.436$ (s.e.\
+0.116): total lending grew 4.4 pp more for every 10 pp of instrumented Big4 retreat. A
+pure supply shift cannot raise total lending. More plausibly, counties with a high 2008
+Big4 share also had a stronger demand recovery, which biases the IV estimates away from
+zero for every lender class. The lawsuit instrument uses the same 2008 shares and the
+2002 and 2005 shares are highly persistent, so these checks share the problem.
+
+\textit{Measurement and inference.} HMDA misses small lenders below the reporting
+thresholds or without an MSA office, so rural small-bank lending is under-measured.
+Also, 72\% of the counties are non-metropolitan and carry a state code as MSA code, so
+they are in effect clustered by state.
+
+\subsection{Overall assessment}
+
+The paper's descriptive result is robust: in counties where the Big4 withdrew more,
+small banks grew much more than nonbanks, and this pattern holds across specifications.
+The causal interpretation rests mainly on the IV, and our check suggests that the 2008
+Big4 share picks up differences in local demand growth, so the IV estimates likely
+overstate the effect. We therefore read the OLS coefficient of $-0.66$ as the more
+credible magnitude.
+
+% ===========================================================================
+\section{Extension and Robustness}
+% ===========================================================================
+
+\subsection{Extension}
+
+Begley and Srinivasan (2022) estimate one substitution coefficient for all counties. We
+ask whether the effect differs with local market conditions, measured in 2008 by the
+concentration of the deposit market (HHI), per capita income and the share of the
+population with a FICO score below 660 (subprime share). All three are controls in the
+paper, but the authors do not let the substitution effect depend on them. After the
+crisis, small banks may have mattered most in poorer regions, where local knowledge and
+relationship lending help them serve borrowers that other lenders avoid.
+
+\textit{Empirical strategy.} For each characteristic, we split counties at the median
+of the estimation sample. Using 2008 values avoids conditioning on variables that may
+themselves respond to the Big4 retreat. We first estimate equation~\eqref{eq:ols}
+separately for the low and high groups. We then estimate a pooled model for small-bank
+growth,
+\begin{equation}\label{eq:ext}
+  \text{Growth}^{Small}_{c} = \beta_1 \text{Growth}^{Big4}_{c} + \beta_2 \text{High}_{c}
+  + \beta_3 (\text{Growth}^{Big4}_{c} \times \text{High}_{c}) + \Gamma' X_{c} + \zeta_{s(c)} + \varepsilon_{c},
+\end{equation}
+where $\text{High}_c$ equals one if the characteristic is above the median. The
+coefficient $\beta_3$ measures the difference in the substitution coefficient between
+the two groups, and we test $H_0\!: \beta_3 = 0$. Because we run three tests, we also
+report Bonferroni-adjusted $p$-values. Controls, state fixed effects and MSA clustering
+are as in the baseline.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Heterogeneity in the small-bank substitution effect}
+  \label{tab:ext}
+  {\small\renewcommand{\arraystretch}{1.1}\input{output/tables/table_extension.tex}}
+  \tablenotes{Dependent variable: small-bank growth 2008--2015. Split at the median of
+  the 2008 characteristic. Low/high group: Big4 growth coefficient from separate
+  regressions of eq.~\eqref{eq:ols}; interaction: $\beta_3$ from eq.~\eqref{eq:ext}
+  (2,983 counties). MSA-clustered standard errors in parentheses. Stars refer to
+  unadjusted $p$-values. $^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.}
+\end{table}
+
+\textit{Results.} Table~\ref{tab:ext} shows that the substitution coefficient is
+negative and significant at the 1\% level in all six subsamples, between $-0.50$ and
+$-0.83$, so the main conclusion of the paper holds across local markets. Market
+concentration makes no difference (interaction 0.067, $p = 0.485$). In high-income
+counties the effect is weaker: the coefficient is $-0.503$ against $-0.798$ in
+low-income counties (interaction 0.218, $p = 0.031$). In counties with a high subprime
+share it is stronger: $-0.831$ against $-0.510$ (interaction $-0.235$, $p = 0.033$).
+After the Bonferroni correction, both interactions are only significant at the 10\%
+level ($p = 0.094$ and $0.099$).
+
+\textit{Interpretation and limitations.} The results suggest that small banks were most
+important as a replacement for the Big4 in poorer counties and in counties with weaker
+borrowers, which fits the idea that they rely on local knowledge and relationship
+lending. The evidence is suggestive. Income and the subprime share are strongly
+correlated, so the two splits may capture the same heterogeneity, and the median split
+discards information. The extension also uses OLS and inherits the threats discussed in
+Section~\ref{sec:eval}, so $\beta_3$ measures conditional associations, not causal
+effects. A next step would be to instrument both Big4 growth and the interaction, as
+the authors do in their Table 6.
+
+\subsection{Ideal empirical strategy}
+
+The ideal design would randomly assign a binding cap on Big4 mortgage originations
+across counties, outside a crisis, so that the shock to Big4 lending is unrelated to
+local demand and to trust in large banks. A staggered roll-out would allow an
+event-study difference-in-differences comparison of lending by the other lender classes
+in treated and control counties. Data on applications as well as originations, for all
+lenders and with borrower characteristics, would separate supply from demand and show
+whether borrowers left by the Big4 are served by small banks or not served at all.
+
+% ===========================================================================
+\section{Conclusion}
+% ===========================================================================
+
+Our replication matches the published estimates exactly. Small banks, not fintech lenders, filled most of the local gap left by the Big4: for
+every lost Big4 loan, small banks added about 0.66 loans, shadow banks 0.13 and fintech
+lenders 0.05. The IV estimates imply that other lenders replaced more than the Big4
+withdrew, so we consider the OLS magnitude more credible. The effect holds in all
+extension subsamples, more strongly in poorer and more subprime counties.
+
+% ===========================================================================
+\begin{thebibliography}{9}
+% ===========================================================================
+\bibitem{paper} Begley, T. A., \& Srinivasan, K. (2022). Small bank lending in the era of
+fintech and shadow banks: A sideshow? \textit{Review of Financial Studies}, 35(11),
+4948--4984. \url{https://doi.org/10.1093/rfs/hhac038}
+
+\bibitem{data} Begley, T. (2022). \textit{Replication data for: Small bank lending in the
+era of fintech and shadow banks: A sideshow?} Harvard Dataverse.
+\url{https://doi.org/10.7910/DVN/3QUBVN}
+
+\bibitem{buchak} Buchak, G., Matvos, G., Piskorski, T., \& Seru, A. (2018). Fintech,
+regulatory arbitrage, and the rise of shadow banks. \textit{Journal of Financial
+Economics}, 130(3), 453--483.
+\end{thebibliography}
+
+% ===========================================================================
+\clearpage
+\appendix
+\section{Replication Worksheets}
+% ===========================================================================
+
+\subsection{The paper at a glance}
+
+{\renewcommand{\arraystretch}{1.4}%
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}L@{}}
+\toprule
+Field & Our entry \\
+\midrule
+Paper & Begley, T.\ A., \& Srinivasan, K.\ (2022), ``Small bank lending in the era of fintech and shadow banks: A sideshow?,'' \textit{Review of Financial Studies} 35(11), 4948--4984. DOI 10.1093/rfs/hhac038 \\
+Replication package & Harvard Dataverse, \url{https://doi.org/10.7910/DVN/3QUBVN} \\
+Additional data sources & None (all data from the replication package) \\
+Outcome ($Y$) & County lending growth 2008--2015 of each lender class (pp of 2008 county originations) \\
+Treatment or variable of interest ($X$) & County Big4 lending growth 2008--2015 \\
+Unit of observation & County (one long difference 2008--2015) \\
+Setting and period & US mortgage market, 2008--2015 \\
+Comparison & Counties with a larger vs.\ smaller Big4 retreat, within the same state \\
+Main method & OLS with state FE; IV-2SLS (2008 Big4 share) \\
+Result replicated & Table 4 (all columns), Table 5 Panel A (all columns); Figures 1 and 3 \\
+Software and version & Python 3.12, pandas 3.0.5, pyfixest 0.70.0, matplotlib 3.11.2 \\
+Code & \url{https://github.com/felixvad/EM-PS3-4-small-bank-lending/tree/main}, folder \texttt{code/} \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Key variables}
+
+{\footnotesize\renewcommand{\arraystretch}{1.4}%
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}
+  >{\raggedright\arraybackslash}p{0.2\textwidth}
+  >{\raggedright\arraybackslash}p{0.27\textwidth}
+  L@{}}
+\toprule
+Role & Name in paper & Name in dataset & Definition and unit \\
+\midrule
+Outcome ($Y$) & $\text{Growth}^{LC}_c$ & \texttt{w\_Gr7\_LenderType\_} \texttt{k\_nloan} ($k$: 7 small, 9 shadow, 10 fintech, 23 large, 4 interm., 8 credit unions) & Change in loans 2008--2015 / all 2008 county loans, in pp; winsorized 1/99\% \\
+Variable of interest ($X$) & $\text{Growth}^{Big4}_c$ & \texttt{w\_Gr7\_LenderType\_} \texttt{1\_nloan} & Same definition for the Big4 \\
+Instrument ($Z$), if IV & $\text{Share}^{Big4}_{c,2008}$ & \texttt{w\_L7\_Sh\_LenderType\_} \texttt{1\_nloan} & Big4 share of 2008 county originations, in \% \\
+Main controls ($W$) & $X_c$ & \texttt{L7.z\_ln\_total\_pop}, \texttt{z\_minority}, \texttt{z\_PerCapInc}, \texttt{z\_SP\_Shr}, \texttt{z\_HHIcnty}, \dots & 2008 county characteristics (standardized), house price growth, state FE \\
+\bottomrule
+\end{tabularx}}
+
+\medskip\noindent
+Sample: 2,983 observations, 2,983 counties, one period (long difference 2008--2015).
+
+\subsection{Reconciling differences}
+
+All coefficients, $N$, $R^2$ and first-stage $F$ match the paper exactly.
+
+{\renewcommand{\arraystretch}{1.4}%
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}L>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Possible source & What we checked & Effect on $\beta$ \\
+\midrule
+Data version & Processed county files from the authors' Dataverse package & None \\
+Sample restrictions and missing values & $\geq$10 loans in 2015; 64 counties with missing controls dropped & None \\
+Construction of variables & Taken from the authors; \texttt{L7.} = 2008 value of controls & None \\
+Sample weights & None used (as in paper) & None \\
+Fixed effects and dropped singletons & \texttt{absorb(state)} = state FIPS FE; DC dropped as singleton & None \\
+Standard errors & CRV1 clustered by MSA, same small-sample correction as \texttt{reghdfe} & None \\
+Software defaults & Python/pyfixest instead of Stata; identical results & None \\
+Other & Not tested: lender classification and growth variables built from raw HMDA & Unknown \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Threats to internal validity}
+
+{\renewcommand{\arraystretch}{1.4}%
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}
+  L
+  >{\raggedright\arraybackslash}p{0.17\textwidth}
+  >{\raggedright\arraybackslash}p{0.17\textwidth}
+  >{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Threat & Potential mechanism in this paper & Direction of bias & Addressed by the authors & Convincing? \\
+\midrule
+Omitted variable(s) & (a) Local demand shocks affecting all lenders; (b) loss of trust shifting borrowers from Big4 to small banks & (a) towards zero; (b) away from zero & Controls, state FE, IV & Partially \\
+Reverse causality & Expanding small banks take customers from the Big4 & Away from zero & IV & Only if IV valid \\
+Measurement error & HMDA misses small rural lenders; noise in Big4 growth & Towards zero (classical) & Not addressed & -- \\
+Sample selection & Counties with $<$10 loans excluded; HMDA reporting thresholds & Unclear & Not addressed & -- \\
+Other: IV validity & 2008 Big4 share correlated with later demand growth; IV implies 136\% replacement & Away from zero & 2002/2005 shares, lawsuit IV & No (same shares) \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Reproducibility checklist}
+
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item[$\boxtimes$] A README file describes the folder structure, the software and package versions, and the order in which the scripts are run.
+  \item[$\boxtimes$] One master script (\texttt{main.py}) runs the whole analysis, starting from the authors' county-level data.
+  \item[$\boxtimes$] The raw data are not modified; all cleaning is done in code.
+  \item[$\boxtimes$] The code only uses relative file paths.
+  \item[$\boxtimes$] Every table and figure in the report is produced by a script.
+  \item[$\square$] Random seeds are set wherever results depend on simulation or bootstrapping (not applicable).
+\end{itemize}
+
+\textit{Use of AI tools.} We used Claude (Anthropic) to translate the authors' Stata code
+into Python, to write and debug the replication and extension scripts, and to draft and
+edit parts of the text on the basis of our own analysis. All results were re-run by us,
+and the group checked and takes responsibility for every number and statement in the
+report.
+
+\end{document}
