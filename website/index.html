@@ -3,95 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Did small banks fill the gap? · Small Bank Lending Replication Lab</title>
-<meta name="description" content="Interactive replication of Begley & Srinivasan (2022): who replaced the mortgage lending of America's four largest banks after 2008?">
+<title>Who replaced the big banks? · Small Bank Lending Replication Lab</title>
+<meta name="description" content="Interactive replication of Begley and Srinivasan (2022): which lenders took over US mortgage lending when the four largest banks pulled back after 2008?">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<aside class="nav" aria-label="Sections">
-  <div class="brand">
-    <div class="brand-mark"></div>
-    <div><strong>Small Bank Lending</strong><span>Replication Lab</span></div>
+<header class="top">
+  <div class="top-inner">
+    <a href="#summary" class="brand" aria-label="Back to top">
+      <span class="brand-mark"></span>
+      <span class="brand-text"><strong>Small Bank Lending</strong> Replication Lab</span>
+    </a>
+    <div class="ticker" aria-live="polite">
+      <span class="tk-num" id="tk-num">01</span>
+      <span class="tk-window"><span class="tk-title" id="tk-title">Summary</span></span>
+    </div>
+    <div class="top-right">
+      <a href="#quiz" class="exam-pill" id="exam-pill" title="Exam questions answered">Exam <b id="np-count">0/3</b></a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Chapters
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>
+      <nav class="menu" id="menu" aria-label="Chapters"></nav>
+    </div>
   </div>
-  <nav>
-    <a href="#summary" data-sec="summary"><i>01</i>Summary</a>
-    <a href="#background" data-sec="background"><i>02</i>Background &amp; method</a>
-    <a href="#results" data-sec="results"><i>03</i>Who filled the gap?</a>
-    <a href="#evaluation" data-sec="evaluation"><i>04</i>Can we trust it?</a>
-    <a href="#extension" data-sec="extension"><i>05</i>Where it matters most</a>
-    <a href="#quiz" data-sec="quiz"><i>06</i>Test yourself</a>
-    <a href="#solutions" data-sec="solutions" class="locked" id="nav-solutions"><i>07</i>Solutions<svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path class="shackle" d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></a>
-  </nav>
-  <div class="nav-progress">
-    <div class="np-label"><span>Exam progress</span><b id="np-count">0/3</b></div>
-    <div class="np-bar"><div id="np-fill"></div></div>
-  </div>
-  <div class="nav-foot">Empirical Methods · UZH · HS 2026</div>
-</aside>
+  <div class="progress"><div class="progress-fill" id="progress-fill"></div><div class="progress-ticks" id="progress-ticks"></div></div>
+</header>
 
 <main>
-<!-- ============================ SUMMARY ============================ -->
-<section id="summary" class="sec">
-  <p class="kicker">Replication &amp; extension · Begley &amp; Srinivasan (2022), <em>Review of Financial Studies</em></p>
-  <h1>When America’s biggest banks pulled back from mortgages, who stepped in?</h1>
+<!-- ============================ 01 SUMMARY ============================ -->
+<section id="summary" class="sec" data-title="Summary">
+  <p class="kicker">Replication and extension of Begley and Srinivasan (2022), <em>Review of Financial Studies</em></p>
+  <h1>When America’s biggest banks cut back on mortgages, who took over?</h1>
   <div class="summary-grid">
     <div class="summary-box">
-      <h2 class="label">In short</h2>
-      <p>After the 2008 crisis, the four largest US banks (Bank of America, Citi, JPMorgan, Wells Fargo — the “Big4”) cut back their mortgage lending sharply. Online lenders grew fast nationwide, so it is tempting to think they took over. We re-ran the paper’s analysis on data from almost 3,000 US counties and asked a local question: <strong>in the counties the Big4 left, who started lending instead?</strong></p>
+      <h2 class="label">The paper in short</h2>
+      <p>After the 2008 financial crisis, the four largest US banks (Bank of America, Citigroup, JPMorgan Chase and Wells Fargo, called the “Big4” here) made far fewer home loans. Their share of new mortgages fell from 33% in 2008 to 12% in 2015. Over the same years, online lenders grew quickly. The paper by Begley and Srinivasan asks which lenders filled the gap in the places the Big4 left. Their answer is small local banks.</p>
+      <p>We redid their main analysis with their data, checked how far we trust it and added one extension. The site is written for readers who have not read the paper.</p>
+      <h2 class="label" style="margin-top:16px">What we found</h2>
       <ol class="takeaways">
-        <li><b>Small banks did most of the replacing.</b> For every 100 mortgages the Big4 stopped making in a county, small banks made about 66 more. Online (fintech) lenders added only about 5.</li>
-        <li><b>The paper’s stronger estimate looks too strong.</b> Its second method implies other lenders replaced 136 of every 100 lost loans — more than were lost. This points to local demand, not only bank supply.</li>
-        <li><b>Small banks matter most where borrowers are more vulnerable:</b> replacement is stronger in lower-income counties and counties with more subprime borrowers.</li>
+        <li><b>Small banks did most of the replacing.</b> For every 100 mortgages the Big4 stopped making in a county, small banks made about 66 more. Online lenders made about 5 more.</li>
+        <li><b>The paper’s second estimate is probably too high.</b> It implies that other lenders made 136 new loans for every 100 the Big4 dropped. We think part of this comes from areas where demand for housing recovered faster.</li>
+        <li><b>Small banks stepped in more in poorer counties</b> and in counties where more people have low credit scores.</li>
       </ol>
     </div>
     <div class="stat-col">
-      <div class="stat"><b data-count="2983" data-fmt="int">0</b><span>US counties analysed, 2008–2015</span></div>
+      <div class="stat"><b data-count="2983" data-fmt="int">0</b><span>US counties in the analysis, 2008 to 2015</span></div>
       <div class="stat accent"><b data-count="66" data-suffix=" of 100">0</b><span>lost Big4 loans replaced by small banks</span></div>
-      <div class="stat"><b data-count="5" data-suffix=" of 100">0</b><span>replaced by online fintech lenders</span></div>
-      <div class="stat"><b data-count="12" data-suffix=" / 12">0</b><span>paper coefficients reproduced exactly</span></div>
+      <div class="stat"><b data-count="5" data-suffix=" of 100">0</b><span>replaced by online lenders</span></div>
+      <div class="stat"><b data-count="12" data-suffix=" / 12">0</b><span>estimates from the paper we reproduced exactly</span></div>
     </div>
   </div>
 </section>
 
-<!-- ============================ BACKGROUND ============================ -->
-<section id="background" class="sec">
-  <p class="kicker">02 · Background, data &amp; method</p>
-  <h2>The Big4 lost two thirds of their market share</h2>
+<!-- ============================ 02 BACKGROUND ============================ -->
+<section id="background" class="sec" data-title="Background and method">
+  <p class="kicker">02 · Background, data and method</p>
+  <h2>The Big4 lost almost two thirds of their market share</h2>
   <div class="two-col">
     <div>
-      <p>After 2008, regulation hit the largest banks hardest: higher capital requirements, stress tests and billions in mortgage-related lawsuits. At the same time, Fannie Mae and Freddie Mac stopped giving big lenders a discount on the fees they charge to guarantee mortgages. Both made mortgage lending relatively more expensive for the Big4.</p>
-      <p>Nationally, the Big4’s share of new mortgages fell from 33% to 12%. Shadow banks (non-bank lenders) and online fintech lenders grew fastest. Small banks — those with under $10 billion in assets — held their ground and even grew slightly.</p>
-      <div class="facts">
-        <div><h3 class="label">Data</h3><p>Every mortgage originated in the US 2008–2015 (HMDA), grouped into seven lender types and 2,983 counties, merged with census and house-price data.</p></div>
-        <div><h3 class="label">Measure</h3><p>Change in the number of loans by each lender type, as a share of all county loans in 2008. A value of −20 means the Big4 lost loans worth 20% of the county’s 2008 market.</p></div>
-        <div><h3 class="label">Method</h3><p>Compare counties within the same state that saw a bigger or smaller Big4 retreat, holding local economic conditions fixed (OLS). A second method (IV) uses how big the Big4 were in 2008.</p></div>
-      </div>
+      <p>New rules after 2008 hit the largest banks hardest. They had to hold more capital, pass yearly stress tests and pay billions in fines over bad mortgages. On top of that, Fannie Mae and Freddie Mac, the two government-backed agencies that buy most US mortgages, stopped giving large lenders a discount on their fees. Both changes made home loans more costly for the Big4.</p>
+      <p>The chart shows the result for the US as a whole. The Big4 fell from 33% to 12% of new mortgages. Shadow banks and online lenders grew the most. Small banks kept their share and grew a little. National numbers cannot tell us who replaced the Big4 in a given town, though. For that, the paper compares counties.</p>
     </div>
     <figure class="card">
-      <figcaption><b>National mortgage market share by lender type</b><span>Share of all US originations, %. Hover to read values; click a name to highlight it.</span></figcaption>
+      <figcaption><b>Share of all new US mortgages by type of lender</b><span>In % of loans made each year. Hover to read the values, click a name to highlight one line.</span></figcaption>
       <div class="chips" id="share-chips"></div>
       <div id="chart-shares" class="chart"></div>
-      <p class="note">Replicates Figure 1 of the paper. Source: HMDA via the authors’ replication package.</p>
+      <p class="note">Same as Figure 1 of the paper. Data: all US mortgages reported under the Home Mortgage Disclosure Act (HMDA).</p>
     </figure>
   </div>
+
+  <div class="glossary">
+    <div>
+      <h3 class="label">The seven types of lenders</h3>
+      <dl class="lenders" id="lender-list"></dl>
+    </div>
+    <div>
+      <h3 class="label">How the analysis works</h3>
+      <dl class="terms">
+        <dt>Data</dt><dd>Every mortgage made in the US from 2008 to 2015, added up by lender type and county (2,983 counties), plus census data on each county.</dd>
+        <dt>What is measured</dt><dd>The change in the number of loans a lender type made between 2008 and 2015, in percent of all loans in the county in 2008. “Big4 growth of −20” means the Big4 lost loans equal to 20% of the county’s 2008 market. We write this as −20 percentage points (pp).</dd>
+        <dt>Comparison</dt><dd>Counties in the same state where the Big4 cut back more are compared with counties where they cut back less. The model also holds county income, population, house prices and the local banking market fixed.</dd>
+        <dt>Coefficient</dt><dd>The number the regression estimates. Here it says how many loans a lender type added for each loan the Big4 dropped.</dd>
+        <dt>OLS and IV</dt><dd>OLS is the standard regression. IV (instrumental variables) is a second method. It only uses the part of the Big4 retreat that can be predicted from how large the Big4 were in each county in 2008. It is meant to remove bias, but only works if the 2008 size has no other link to later lending.</dd>
+        <dt>Stars and intervals</dt><dd>Stars mark estimates that are unlikely to be zero: <span class="sig">*</span> at the 10% level, <span class="sig">**</span> at 5%, <span class="sig">***</span> at 1%. The lines on bars show 95% confidence intervals, the range the true value most likely lies in.</dd>
+      </dl>
+    </div>
+  </div>
+
   <details class="math">
-    <summary>Econometric details: the estimated equations and assumptions</summary>
+    <summary>Equations for readers who know econometrics</summary>
     <div class="math-body">
-      <p>For each lender class <i>LC</i>, county <i>c</i> and state <i>s</i>:</p>
+      <p>For each lender class <i>LC</i> and county <i>c</i> in state <i>s</i>:</p>
       <p class="eq">$$\text{Growth}^{LC}_{c} = \phi\,\text{Growth}^{Big4}_{c} + \zeta_{s(c)} + \Gamma' X_{c} + \varepsilon_{c}, \qquad \text{Growth}^{LC}_{c}=100\cdot\frac{\text{Orig}^{LC}_{c,2015}-\text{Orig}^{LC}_{c,2008}}{\text{Orig}^{All}_{c,2008}}$$</p>
-      <p>IV (2SLS) first stage, using the Big4’s 2008 market share as instrument:</p>
+      <p>The IV first stage uses the Big4 share of county originations in 2008 as instrument:</p>
       <p class="eq">$$\text{Growth}^{Big4}_{c} = \theta\,\text{Share}^{Big4}_{c,2008} + \zeta_{s(c)} + \Gamma' X_{c} + \eta_{c}$$</p>
-      <p>Controls <i>X</i>: 2008 population, minority share, per-capita income, median age, subprime share, house-price growth, deposit HHI, number of banks and non-bank lenders, bank share of 2008 lending. State fixed effects; standard errors clustered by MSA. OLS needs conditional mean independence <i>E</i>(ε | Growth<sup>Big4</sup>, X, ζ) = 0; IV needs relevance (first-stage <i>F</i> = 2,670), exogeneity and the exclusion restriction. Because every class shares the same denominator, φ reads as “extra loans per lost Big4 loan”.</p>
+      <p>Controls <i>X</i> are 2008 values of population, minority share, per-capita income, median age, subprime share, deposit HHI, number of banks and of non-bank lenders and the bank share of lending, plus house-price growth. ζ are state fixed effects. Standard errors are clustered by metropolitan area (MSA). OLS needs <i>E</i>(ε | Growth<sup>Big4</sup>, X, ζ) = 0. IV needs relevance (first-stage <i>F</i> = 2,670), exogeneity and the exclusion restriction. All growth rates share one denominator, so φ reads as extra loans per lost Big4 loan.</p>
     </div>
   </details>
 </section>
 
-<!-- ============================ RESULTS ============================ -->
-<section id="results" class="sec">
-  <p class="kicker">03 · Replication &amp; main result</p>
-  <h2>Small banks, not fintechs, filled the local gap</h2>
-  <p class="lede">The coefficients in the paper are <em>negative</em> — yet they mean small banks <em>grew</em>. The reason: a Big4 retreat is negative growth. Negative × negative = positive. Move the slider to choose how much the Big4 retreat in a county and see how much each lender type is estimated to add.</p>
+<!-- ============================ 03 RESULTS ============================ -->
+<section id="results" class="sec" data-title="Who replaced the Big4?">
+  <p class="kicker">03 · Replication and main result</p>
+  <h2>Small banks filled most of the local gap</h2>
+  <p class="lede">In the paper’s tables the numbers for small banks are negative, for example −0.659. This looks like small banks shrank, but the opposite is true. A Big4 retreat is a negative change, and a negative number times a negative number is positive. So −0.659 means small banks <em>added</em> 0.659 loans for every loan the Big4 dropped. Use the slider to pick the size of the Big4 retreat in a county.</p>
 
   <div class="card main-card">
     <div class="controls">
@@ -101,18 +116,18 @@
         <output class="decline-out">20 pp</output>
       </label>
       <div class="seg" role="radiogroup" aria-label="Estimation method" id="method-seg">
-        <button role="radio" aria-checked="true" data-v="OLS">OLS <small>baseline</small></button>
-        <button role="radio" aria-checked="false" data-v="IV">IV / 2SLS</button>
+        <button role="radio" aria-checked="true" data-v="OLS">OLS <small>our preferred</small></button>
+        <button role="radio" aria-checked="false" data-v="IV">IV <small>paper’s preferred</small></button>
       </div>
     </div>
     <div class="main-grid">
       <figure>
-        <figcaption><b>Estimated change in lending, by lender type</b><span>pp of the county’s 2008 mortgage market · lines show 95% confidence intervals</span></figcaption>
+        <figcaption><b>Estimated change in lending by each lender type</b><span>In pp of the county’s 2008 mortgage market. Black lines: 95% confidence intervals.</span></figcaption>
         <div id="chart-bars" class="chart"></div>
         <p class="formula" id="formula"></p>
       </figure>
       <figure>
-        <figcaption><b>Out of every 100 loans the Big4 stopped making…</b><span>how many were made by someone else instead</span></figcaption>
+        <figcaption><b>For every 100 loans the Big4 stopped making…</b><span>…how many loans other lenders made instead. One square is one loan.</span></figcaption>
         <div id="chart-waffle" class="chart"></div>
         <div id="waffle-legend" class="waffle-legend"></div>
       </figure>
@@ -122,14 +137,14 @@
 
   <div class="card">
     <div class="card-head">
-      <figcaption><b>The raw data behind the regression</b><span>Counties sorted into groups by how much Big4 lending changed. Each dot: the group’s average growth for one lender type.</span></figcaption>
+      <figcaption><b>The raw data behind these estimates</b><span>Counties are sorted by how much Big4 lending changed and split into equal-sized groups. Each dot is one group: its average Big4 change (left-right) and the average change of one lender type (up-down).</span></figcaption>
       <div class="controls tight">
         <div class="seg small" role="radiogroup" aria-label="County sample" id="sample-seg">
           <button role="radio" aria-checked="true" data-v="all">All counties</button>
           <button role="radio" aria-checked="false" data-v="incLow">Low income</button>
           <button role="radio" aria-checked="false" data-v="incHigh">High income</button>
-          <button role="radio" aria-checked="false" data-v="spLow">Low subprime</button>
-          <button role="radio" aria-checked="false" data-v="spHigh">High subprime</button>
+          <button role="radio" aria-checked="false" data-v="spLow">Few subprime</button>
+          <button role="radio" aria-checked="false" data-v="spHigh">Many subprime</button>
         </div>
         <div class="seg small" role="radiogroup" aria-label="Number of groups" id="bins-seg">
           <button role="radio" aria-checked="true" data-v="5">5 groups</button>
@@ -139,44 +154,48 @@
     </div>
     <div class="chips" id="bin-chips"></div>
     <div id="chart-bins" class="chart"></div>
-    <p class="note"><span id="bins-n"></span> Replicates Figure 3 of the paper on our estimation sample. Income and subprime groups are median splits on 2008 values, as in our extension. Raw averages — no controls.</p>
+    <p class="read"><b>How to read it:</b> the small-bank line falls from left to right. Where the Big4 retreated most (left), small banks grew by about 9 pp. Where the Big4 retreated least (right), small banks shrank. Shadow banks and online lenders grew by similar amounts everywhere, so their lines are almost flat.</p>
+    <p class="note"><span id="bins-n"></span> Same as Figure 3 of the paper, on our estimation sample. “Subprime” means a credit score below 660; low/high groups are the counties below/above the median in 2008. These are simple averages without the controls used in the regressions.</p>
   </div>
 
   <div class="card">
-    <figcaption><b>Regression results: our replication vs. the paper</b><span>Dependent variable: 2008–2015 lending growth of each lender type. Highlighted row follows the method selected above.</span></figcaption>
+    <figcaption><b>Regression results: our numbers next to the paper’s</b><span>Each column is one regression. Outcome: 2008–2015 lending growth of that lender type. The row in blue follows the method chosen above.</span></figcaption>
     <div class="table-wrap"><table class="reg" id="reg-table"></table></div>
-    <p class="note">Replication of Tables 4 and 5 (Panel A). Standard errors clustered by MSA in parentheses. *** p&lt;0.01, ** p&lt;0.05, * p&lt;0.1. All regressions include state fixed effects and 2008 county controls; N = 2,983. IV instrument: Big4 share of 2008 originations, first-stage F = 2,670. We translated the authors’ Stata code to Python (pyfixest) and match every coefficient to the third decimal. This confirms the estimation, not the raw-data construction, which we take from the authors.</p>
+    <p class="sig-legend">Significance: <span class="sig">*</span> p &lt; 0.10 · <span class="sig">**</span> p &lt; 0.05 · <span class="sig">***</span> p &lt; 0.01. More stars mean stronger evidence that the true effect is not zero. Standard errors in parentheses.</p>
+    <p class="note">Replicates Table 4 (OLS) and Table 5, Panel A (IV) of the paper. All regressions include state fixed effects and the 2008 county controls; N = 2,983 counties. Standard errors are clustered by metropolitan area. IV instrument: Big4 share of county mortgages in 2008 (first-stage F = 2,670). We rewrote the authors’ Stata code in Python (pyfixest) and match every coefficient to three decimals. This confirms the estimation. The raw-data processing comes from the authors and we did not redo it.</p>
   </div>
 </section>
 
-<!-- ============================ EVALUATION ============================ -->
-<section id="evaluation" class="sec">
+<!-- ============================ 04 EVALUATION ============================ -->
+<section id="evaluation" class="sec" data-title="Can we trust it?">
   <p class="kicker">04 · Critical evaluation</p>
   <h2>Can we trust the numbers? The 136% puzzle</h2>
   <div class="two-col eval">
-    <figure class="card">
-      <figcaption><b>If the Big4 retreat, does total lending go up?</b><span>Coefficient of total county lending growth on Big4 growth, with 95% CI</span></figcaption>
-      <div id="chart-total" class="chart"></div>
-      <p class="note">If other lenders only replace lost Big4 loans, total lending can at most stay flat. Negative values in the shaded zone mean total lending <em>rises</em> when the Big4 retreat — impossible under pure substitution.</p>
-    </figure>
     <div>
-      <p>The paper’s second method (IV) says other lenders added <b>1.36 loans for every Big4 loan lost</b>. If that were pure substitution, lenders would have replaced more mortgages than disappeared. We test this directly: in the IV, total county lending <em>grows</em> by 4.4 pp for every 10 pp of Big4 retreat.</p>
-      <p>The likely explanation: counties where the Big4 were big in 2008 are larger, richer and more urban — places whose housing markets recovered more strongly. The instrument then picks up <b>demand</b>, not just bank supply, and overstates substitution. We therefore trust the OLS magnitude (≈ 66 per 100) more.</p>
-      <ul class="threats">
-        <li><span class="tag tz">→ toward 0</span><div><b>Local economic strength</b> raises both Big4 and small-bank lending; OLS understates substitution.</div></li>
-        <li><span class="tag az">← away from 0</span><div><b>Loss of trust in big banks</b> after foreclosure scandals pushes borrowers to local banks; OLS overstates substitution.</div></li>
-        <li><span class="tag az">← away from 0</span><div><b>Reverse causality:</b> small banks expanding on their own take customers from the Big4.</div></li>
-        <li><span class="tag nn">precision</span><div><b>Measurement:</b> HMDA misses small rural lenders; 72% of counties are non-metro and effectively clustered by state.</div></li>
-      </ul>
+      <p>The IV method says other lenders made 1.36 new loans for every Big4 loan that disappeared. Taken literally, they replaced more loans than were lost. If lenders only stepped into the Big4’s place, total lending in a county could at most stay the same.</p>
+      <p>We checked this directly. All lender types are measured on the same scale, so their changes add up to the change in total county lending. In the IV, total lending <em>rises</em> by 4.4 pp for every 10 pp of Big4 retreat. A shift from one lender to another cannot do that.</p>
+      <p>Our explanation: the Big4 had large market shares in 2008 mostly in big, urban counties. Housing demand in those places recovered faster after the crisis. The IV then picks up this stronger demand along with the Big4 retreat and overstates how much small banks replaced. We therefore rely on the OLS estimate of about 66 per 100, though OLS has its own problems (below).</p>
     </div>
+    <figure class="card">
+      <figcaption><b>When the Big4 retreat, does total county lending rise?</b><span>Estimated link between total lending growth and Big4 growth, with 95% interval</span></figcaption>
+      <div id="chart-total" class="chart"></div>
+      <p class="note">Zero means other lenders replaced every lost Big4 loan. A positive value means only part was replaced. A negative value means total lending grew when the Big4 left, which pure replacement cannot explain. The OLS interval includes zero; the IV estimate is clearly negative.</p>
+    </figure>
   </div>
+  <h3 class="label sub">Other reasons the OLS estimate could be off</h3>
+  <ul class="threats">
+    <li><span class="tag tz">too small</span><div><b>A strong local economy</b> raises lending by both the Big4 and small banks. Places where the Big4 cut back least then also look like places where small banks did well, which hides some of the replacement. The estimate is pulled toward zero.</div></li>
+    <li><span class="tag az">too large</span><div><b>Lost trust in big banks.</b> After the foreclosure scandals, some borrowers moved to local banks by choice. The Big4 then shrank <em>because</em> small banks grew, and the estimate overstates replacement.</div></li>
+    <li><span class="tag nn">less precise</span><div><b>Missing small lenders.</b> Very small rural lenders do not have to report under HMDA, so rural small-bank lending is undercounted. Also, 72% of counties are outside metropolitan areas and are grouped by state when computing standard errors.</div></li>
+  </ul>
 </section>
 
-<!-- ============================ EXTENSION ============================ -->
-<section id="extension" class="sec">
+<!-- ============================ 05 EXTENSION ============================ -->
+<section id="extension" class="sec" data-title="Where small banks matter most">
   <p class="kicker">05 · Our extension</p>
-  <h2>Small banks step in most where borrowers are more vulnerable</h2>
-  <p class="lede">The paper estimates one effect for all counties. We split counties at the median of 2008 income and of the subprime share (people with a credit score below 660) and re-estimate the small-bank response in each half. The two splits have opposite signs in the regression but tell the same story: low-income and high-subprime counties — which often overlap — see stronger replacement, and the gap grows with the size of the Big4 retreat.</p>
+  <h2>Small banks stepped in more where borrowers are poorer</h2>
+  <p class="lede">The paper estimates one number for all counties. We asked if the answer depends on the type of county. We split counties in two halves by 2008 income per person and, separately, by the share of residents with a credit score below 660 (“subprime” borrowers, who find it harder to get a loan). Then we estimated the small-bank response in each half.</p>
+  <p class="lede">The two splits point the same way. Low-income counties and counties with many subprime borrowers saw more replacement by small banks. These are often the same counties (the correlation between income and subprime share is −0.51). One possible reason is that local banks know their borrowers personally and lend to people that larger lenders avoid. The gap between the groups grows as the Big4 retreat gets larger.</p>
   <div class="card">
     <div class="controls">
       <label class="slider-wrap">
@@ -188,39 +207,54 @@
     </div>
     <div id="chart-ext" class="chart"></div>
     <div class="ext-key">
-      <span><i class="dot vul"></i>More vulnerable counties</span>
-      <span><i class="dot nvul"></i>Less vulnerable counties</span>
-      <span><i class="dash"></i>All counties (baseline −0.659)</span>
+      <span><i class="dot vul"></i>Economically weaker counties</span>
+      <span><i class="dot nvul"></i>Economically stronger counties</span>
+      <span><i class="dash"></i>All counties (main result)</span>
     </div>
-    <p class="note">Bars come from separate regressions for each half; they are alternatives, not additive. The difference in slopes is tested in a pooled model with an interaction term (table below). Deposit-market concentration (HHI) is not plotted: no significant difference (p = 0.485).</p>
+    <p class="note">Each bar is a separate regression on one half of the counties, so the bars are alternatives and should not be added up. “Δ” is the difference between the two halves. Whether this difference is statistically meaningful is tested in one combined regression (table below). We also split counties by how concentrated the local banking market is (HHI). That difference was small and not significant (p = 0.485), so it is only in the table.</p>
   </div>
   <div class="two-col">
     <div class="card">
-      <figcaption><b>Extension: does substitution differ across counties?</b><span>Dependent variable: small-bank growth 2008–2015</span></figcaption>
+      <figcaption><b>Does the small-bank response differ between groups?</b><span>Outcome: small-bank lending growth 2008–2015. Counties split at the median of each 2008 characteristic.</span></figcaption>
       <div class="table-wrap"><table class="reg ext" id="ext-table"></table></div>
-      <p class="note">Median split on 2008 characteristics. Interaction from pooled model: Big4 growth × High. MSA-clustered SE in parentheses. Bonferroni adjustment for three tests. Stars use unadjusted p-values.</p>
+      <p class="sig-legend">Significance: <span class="sig">*</span> p &lt; 0.10 · <span class="sig">**</span> p &lt; 0.05 · <span class="sig">***</span> p &lt; 0.01 (unadjusted). Standard errors in parentheses.</p>
+      <p class="note">“Difference (high − low)” is the interaction term Big4 growth × High from one regression on all counties. A positive value means a weaker response in the high group. Same controls, state fixed effects and clustering as the main result.</p>
     </div>
     <div>
       <h3 class="label">Limitations</h3>
       <ul class="limits">
-        <li><b>Overlapping splits.</b> Income and subprime share are correlated (ρ = −0.51); the two results partly capture the same counties.</li>
-        <li><b>Median splits</b> throw away information in continuous variables.</li>
-        <li><b>Multiple testing.</b> After Bonferroni correction the differences are significant at 10%, not 5%.</li>
-        <li><b>Not causal.</b> The extension inherits the OLS endogeneity concerns; relationship lending is a plausible mechanism, not a proven one.</li>
+        <li><b>Testing several splits.</b> We tried three county characteristics. The more things one tests, the more likely one of them looks significant by chance. A simple correction (Bonferroni) multiplies each p-value by the number of tests, here 3. The income and subprime differences then have p-values of 0.094 and 0.099. They stay significant at the 10% level but not at 5%.</li>
+        <li><b>Overlapping groups.</b> Income and subprime share move together, so the two results partly describe the same counties.</li>
+        <li><b>Two halves only.</b> Splitting at the median ignores how far above or below the median a county is.</li>
+        <li><b>Correlation, not proof.</b> The extension uses OLS and has the same possible biases as the main result. Personal relationships between banks and borrowers could explain the pattern, but we do not test this.</li>
       </ul>
       <details class="math">
-        <summary>What would the ideal study look like?</summary>
-        <div class="math-body"><p>Randomly impose a binding cap on Big4 mortgage originations in some counties, staggered over time, and compare with untreated counties in an event-study difference-in-differences design. With loan <em>applications</em> as well as originations, and borrower characteristics, one could separate a supply-driven retreat from changes in local demand — exactly what the observational IV cannot do.</p></div>
+        <summary>What would an ideal study look like?</summary>
+        <div class="math-body"><p>With no limits on data or policy, one would cap Big4 mortgage lending in randomly chosen counties, starting at different times, and compare them with counties without a cap over several years (an event-study difference-in-differences design). Data on loan <em>applications</em>, and on who applies, would show whether the Big4 retreat came from banks or from borrowers. The observational IV in the paper cannot separate the two.</p></div>
       </details>
     </div>
   </div>
 </section>
 
-<!-- ============================ QUIZ ============================ -->
-<section id="quiz" class="sec">
-  <p class="kicker">06 · Test yourself</p>
+<!-- ============================ 06 BOTTOM LINE ============================ -->
+<section id="bottom-line" class="sec" data-title="Bottom line">
+  <p class="kicker">06 · Bottom line</p>
+  <h2>What we take away</h2>
+  <div class="bl-grid">
+    <div class="bl"><span class="bl-tag ok">Holds up</span><h3>The replication works</h3><p>Starting from the authors’ data, our own code gives exactly the paper’s 12 estimates, sample size and test statistics.</p></div>
+    <div class="bl"><span class="bl-tag ok">Holds up</span><h3>Small banks replaced the Big4 locally</h3><p>In counties where the Big4 cut back more, small banks grew more. Online lenders grew almost everywhere, whether the Big4 left or not. This pattern shows up in the raw data and in every specification.</p></div>
+    <div class="bl"><span class="bl-tag mid">Less certain</span><h3>How much they replaced</h3><p>Our best estimate is about 66 of every 100 lost loans. The paper prefers the IV estimate of 88, but the same method implies that total lending rose when the Big4 left. We think it overstates the effect. A truly causal number would need a cleaner source of variation.</p></div>
+    <div class="bl"><span class="bl-tag mid">Suggestive</span><h3>Where small banks matter most</h3><p>Replacement was stronger in poorer counties and in counties with more subprime borrowers. After correcting for testing three splits, this is significant at the 10% level only.</p></div>
+  </div>
+  <p class="bl-sum">For policy, this suggests that when stricter rules push the largest banks out of local mortgage markets, small banks take over a large part of their lending, most of all for economically weaker borrowers. Rules that also burden small banks could make it harder for those borrowers to get a mortgage.</p>
+</section>
+
+<!-- ============================ 07 QUIZ ============================ -->
+<section id="quiz" class="sec" data-title="Test yourself">
+  <p class="kicker">07 · Test yourself</p>
   <h2>Three exam-style questions</h2>
-  <p class="lede">Written in the style of the Empirical Methods exam and getting harder as you go. Write an answer to each — it stays in your browser — and the suggested solutions unlock. Answers are not graded automatically.</p>
+  <p class="lede">The questions follow the style of the Empirical Methods exam and get harder from 1 to 3. Write an answer to each one to unlock the suggested solutions. Your answers stay in your browser and are not graded.</p>
+  <div class="acc-tools"><button class="link-btn" data-expand="questions">Expand all</button><button class="link-btn" data-collapse="questions">Collapse all</button></div>
   <div id="questions"></div>
   <div class="quiz-foot">
     <div class="np-bar big"><div id="quiz-fill"></div></div>
@@ -229,21 +263,24 @@
   </div>
 </section>
 
-<!-- ============================ SOLUTIONS ============================ -->
-<section id="solutions" class="sec locked-sec">
-  <p class="kicker">07 · Suggested solutions</p>
-  <h2>Compare your reasoning</h2>
+<!-- ============================ 08 SOLUTIONS ============================ -->
+<section id="solutions" class="sec" data-title="Solutions">
+  <p class="kicker">08 · Suggested solutions</p>
+  <h2>Compare your answers</h2>
   <div id="solutions-locked" class="locked-box">
     <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>
     <p>Submit an answer to all three questions to unlock the solutions.</p>
   </div>
-  <div id="solutions-body" hidden></div>
+  <div id="solutions-wrap" hidden>
+    <div class="acc-tools"><button class="link-btn" data-expand="solutions-body">Expand all</button><button class="link-btn" data-collapse="solutions-body">Collapse all</button></div>
+    <div id="solutions-body"></div>
+  </div>
 </section>
 
 <footer>
   <div>
     <strong>Small Bank Lending Replication Lab</strong>
-    <p>Student project for Empirical Methods (University of Zurich, HS 2026). Based on Begley, T. A. &amp; Srinivasan, K. (2022), “Small Bank Lending in the Era of Fintech and Shadow Banks: A Sideshow?”, <em>Review of Financial Studies</em> 35(11).</p>
+    <p>Student project for the course Empirical Methods, University of Zurich, autumn 2026. Based on Begley, T. A. and Srinivasan, K. (2022), “Small Bank Lending in the Era of Fintech and Shadow Banks: A Sideshow?”, <em>Review of Financial Studies</em> 35(11).</p>
   </div>
   <div class="links">
     <a href="https://doi.org/10.1093/rfs/hhac038" target="_blank" rel="noopener">Original paper</a>

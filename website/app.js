@@ -1,4 +1,4 @@
-/* Small Bank Lending Replication Lab — interactive charts and quiz */
+/* Small Bank Lending Replication Lab: interactive charts and quiz */
 (() => {
 const D = window.DATA, C = window.COUNTIES;
 const CL = D.classes, byKey = Object.fromEntries(CL.map(c => [c.key, c]));
@@ -160,8 +160,8 @@ function updateBars(dur = 250) {
     });
   const b = coefOf('small'), v = -dcl * b;
   document.getElementById('formula').innerHTML =
-    `Small banks: <span class="b4">(${f(-dcl, 0)} pp)</span> <span class="co">×</span> <span class="co">(${f(b, 3)})</span> <span class="co">=</span> <span class="re">${fs(v)} pp</span> ` +
-    `<span class="co">— negative × negative: they grow where the Big4 retreat.</span>`;
+    `Small banks: <span class="b4">(${f(-dcl, 0)} pp)</span> <span class="co">×</span> <span class="co">(${f(b, 3)})</span> <span class="co">=</span> <span class="re">${fs(v)} pp</span>` +
+    `<span class="co">. Negative times negative is positive: small banks grow where the Big4 retreat.</span>`;
 }
 
 /* ---------- 3. waffle ---------- */
@@ -213,8 +213,8 @@ function updateWaffle(dur = 600) {
     `<div><i style="background:#F1F5F9;border:1px solid #E2E8F0"></i>Not replaced<b>${Math.max(0, 100 - total)}</b></div>`;
   document.getElementById('waffle-legend').innerHTML = leg;
   document.getElementById('method-note').textContent = state.method === 'OLS'
-    ? 'OLS baseline: other lenders replace about 88 of every 100 lost Big4 loans; three quarters of that comes from small banks. Bars are marginal responses, not forecasts.'
-    : 'IV / 2SLS: every lender responds more strongly, and together they replace 136 of every 100 lost loans — more than were lost. See “Can we trust it?” below.';
+    ? 'OLS: other lenders together replace about 88 of every 100 lost Big4 loans. Small banks account for three quarters of that. The bars show estimated average responses, not predictions for a specific county.'
+    : 'IV: every lender type responds more strongly. Together they make 136 loans for every 100 the Big4 dropped, which is more than were lost. Chapter 4 explains why we doubt this number.';
 }
 
 /* ---------- 4. binned scatter (raw data) ---------- */
@@ -380,30 +380,30 @@ function drawExt() {
   const xb = d3.scaleBand().domain(['low', 'base', 'high']).range([bw * .08, bw * .92]).padding(.28);
   P.append('text').attr('x', bw / 2).attr('y', H - 10).attr('text-anchor', 'middle').attr('font-size', 13).attr('font-weight', 650).attr('fill', '#0F172A').text(d => d.name);
   P.append('text').attr('class', 'int').attr('x', bw / 2).attr('y', 30).attr('text-anchor', 'middle').attr('font-size', 11.5).attr('fill', '#64748B')
-    .text(d => `Interaction ${fs(d.int, 3)} · p = ${d.intP.toFixed(3)} (adj. ${d.bonf.toFixed(3)})`);
+    .text(d => W < 560 ? `Δ slope ${fs(d.int, 3)} (p = ${d.intP.toFixed(3)})` : `Difference in slopes ${fs(d.int, 3)}, p = ${d.intP.toFixed(3)}`).attr('font-size', W < 560 ? 10 : 11.5);
   P.each(function (p) {
     const g = d3.select(this);
     const items = [
-      { k: 'low', b: p.low, se: p.lowSe, lab: p.lowLabel, vul: p.vulnerable === 'low' },
-      { k: 'base', b: D.baseline, se: D.reg.small.olsSe, lab: 'All counties', base: true },
-      { k: 'high', b: p.high, se: p.highSe, lab: p.highLabel, vul: p.vulnerable === 'high' }];
+      { k: 'low', b: p.low, se: p.lowSe, lab: p.lowLabel, sl: p.lowLabel.split(' ')[0], vul: p.vulnerable === 'low' },
+      { k: 'base', b: D.baseline, se: D.reg.small.olsSe, lab: 'All counties', sl: 'All', base: true },
+      { k: 'high', b: p.high, se: p.highSe, lab: p.highLabel, sl: p.highLabel.split(' ')[0], vul: p.vulnerable === 'high' }];
     const it = g.selectAll('.b').data(items).join('g').attr('class', 'b');
     it.append('rect').attr('class', 'bar').attr('x', d => xb(d.k)).attr('width', xb.bandwidth()).attr('rx', 3)
       .attr('fill', d => d.base ? '#fff' : d.vul ? 'var(--vul)' : 'var(--nvul)')
       .attr('stroke', d => d.base ? '#334155' : 'none').attr('stroke-dasharray', d => d.base ? '4 3' : null).attr('stroke-width', 1.2)
       .attr('y', y(0)).attr('height', 0);
     it.append('line').attr('class', 'ci').attr('x1', d => xb(d.k) + xb.bandwidth() / 2).attr('x2', d => xb(d.k) + xb.bandwidth() / 2).attr('stroke', '#0F172A').attr('stroke-width', 1.2);
-    it.append('text').attr('class', 'val').attr('x', d => xb(d.k) + xb.bandwidth() / 2).attr('text-anchor', 'middle').attr('font-size', 12).attr('font-weight', 650);
+    it.append('text').attr('class', 'val').attr('x', d => xb(d.k) + xb.bandwidth() / 2).attr('text-anchor', 'middle').attr('font-size', W < 560 ? 10 : 12).attr('font-weight', 650);
     it.filter(d => !d.base).append('g').attr('class', 'person').each(function (d) { person(d3.select(this), d.vul ? 'var(--vul)' : 'var(--nvul)'); });
     it.append('text').attr('x', d => xb(d.k) + xb.bandwidth() / 2).attr('y', H - m.b + 16).attr('text-anchor', 'middle').attr('font-size', 11.5)
-      .attr('fill', d => d.base ? '#64748B' : '#334155').text(d => d.lab);
-    it.on('mousemove', (ev, d) => showTip(`<b>${d.lab}</b><br>Slope ${f(d.b, 3)} (SE ${d.se.toFixed(3)})<br>At a ${state.decline} pp retreat: ${fs(-state.decline * d.b)} pp${d.vul ? '<br>More economically vulnerable profile' : ''}`, ev)).on('mouseleave', hideTip);
+      .attr('fill', d => d.base ? '#64748B' : '#334155').text(d => W < 560 ? d.sl : d.lab);
+    it.on('mousemove', (ev, d) => showTip(`<b>${d.lab}</b><br>Slope ${f(d.b, 3)} (SE ${d.se.toFixed(3)})<br>At a ${state.decline} pp retreat: ${fs(-state.decline * d.b)} pp${d.vul ? '<br>Economically weaker half' : ''}`, ev)).on('mouseleave', hideTip);
     const gap = g.append('g').attr('class', 'gap');
     gap.append('path').attr('fill', 'none').attr('stroke', '#0F172A').attr('stroke-width', 1);
     gap.append('text').attr('font-size', 11.5).attr('font-weight', 650).attr('fill', '#0F172A').attr('text-anchor', 'middle');
     g.node()._items = items;
   });
-  ext = { P, y, xb, svg };
+  ext = { P, y, xb, svg, narrow: W < 560 };
   updateExt(0);
 }
 function updateExt(dur = 250) {
@@ -425,7 +425,7 @@ function updateExt(dur = 250) {
     g.select('.gap path').transition(t).attr('d', `M${xr - 4},${yL} H${xr} V${yH} H${xr - 4}`).style('opacity', dcl ? 1 : 0);
     g.select('.gap text').transition(t).attr('x', xr + 2).attr('y', (yL + yH) / 2 - 8).attr('text-anchor', 'start')
       .style('opacity', dcl ? 1 : 0).tween('text', function () {
-        const n = this, i = d3.interpolate(n._v ?? 0, diff); n._v = diff; return tt => { n.textContent = `Δ ${i(tt).toFixed(1)} pp`; };
+        const n = this, i = d3.interpolate(n._v ?? 0, diff); n._v = diff; return tt => { n.textContent = ext.narrow ? `Δ${i(tt).toFixed(1)}` : `Δ ${i(tt).toFixed(1)} pp`; };
       });
   });
 }
@@ -436,81 +436,107 @@ function extTable() {
   const row = (lab, fn, cls = '') => `<tr class="${cls}"><td>${lab}</td>${E.map(e => `<td class="${ns(e)}">${fn(e)}</td>`).join('')}</tr>`;
   document.getElementById('ext-table').innerHTML =
     `<thead><tr><th></th>${E.map(e => `<th class="${e.key === 'hhi' ? '' : 'hl'}">${e.short}</th>`).join('')}</tr></thead><tbody>
-    ${row('Low group', e => f(e.low, 3) + '<sup>***</sup>', 'coef')}${row('', e => `(${e.lowSe.toFixed(3)})`, 'se')}
-    ${row('High group', e => f(e.high, 3) + '<sup>***</sup>', 'coef')}${row('', e => `(${e.highSe.toFixed(3)})`, 'se')}
-    ${row('Big4 growth × High', e => fs(e.int, 3) + '<sup>' + stars(e.intP) + '</sup>', 'coef')}${row('', e => `(${e.intSe.toFixed(3)})`, 'se')}
-    ${row('p-value (interaction)', e => e.intP.toFixed(3), 'se')}${row('Bonferroni-adjusted p', e => e.bonf.toFixed(3), 'se last')}
+    ${row('Low half', e => f(e.low, 3) + '<sup>***</sup>', 'coef')}${row('', e => `(${e.lowSe.toFixed(3)})`, 'se')}
+    ${row('High half', e => f(e.high, 3) + '<sup>***</sup>', 'coef')}${row('', e => `(${e.highSe.toFixed(3)})`, 'se')}
+    ${row('Difference (high − low)', e => fs(e.int, 3) + '<sup>' + stars(e.intP) + '</sup>', 'coef')}${row('', e => `(${e.intSe.toFixed(3)})`, 'se')}
+    ${row('p-value of difference', e => e.intP.toFixed(3), 'se')}${row('p-value adjusted for 3 tests', e => e.bonf.toFixed(3), 'se last')}
     </tbody><tfoot><tr><td>Counties low / high</td>${E.map(e => `<td>${d3.format(',')(e.nLow)} / ${d3.format(',')(e.nHigh)}</td>`).join('')}</tr></tfoot>`;
 }
 
 /* ---------- 9. quiz ---------- */
 const MATH = { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false };
 const typeset = el => { if (window.renderMathInElement) renderMathInElement(el, MATH); };
-const KEY = 'sbl-quiz-v1';
+const KEY = 'sbl-quiz-v2';
 let quiz = { answers: ['', '', ''], done: [false, false, false], unlocked: false };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.answers) quiz = s; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(quiz)); } catch (e) {} };
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CHEV = '<svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 5.5l3.5 3.5 3.5-3.5"/></svg>';
+function accItem(id, head, inner, open) {
+  return `<div class="acc ${open ? 'open' : ''}" id="${id}"><button class="acc-head" aria-expanded="${!!open}">${head}${CHEV}</button>
+    <div class="acc-body"><div><div class="acc-inner">${inner}</div></div></div></div>`;
+}
+function toggleAcc(el, open) {
+  const o = open ?? !el.classList.contains('open');
+  el.classList.toggle('open', o); el.querySelector('.acc-head').setAttribute('aria-expanded', o);
+}
+document.addEventListener('click', e => {
+  const h = e.target.closest('.acc-head'); if (h) toggleAcc(h.parentElement);
+  const ex = e.target.closest('[data-expand]'), co = e.target.closest('[data-collapse]');
+  if (ex) document.querySelectorAll(`#${ex.dataset.expand} .acc`).forEach(a => toggleAcc(a, true));
+  if (co) document.querySelectorAll(`#${co.dataset.collapse} .acc`).forEach(a => toggleAcc(a, false));
+});
+const qStatus = i => quiz.done[i] ? '<span class="status ok">✓ Submitted</span>' : quiz.answers[i] ? '<span class="status">Draft</span>' : '<span class="status">Not answered</span>';
+function qHead(i) {
+  const q = D.questions[i];
+  return `<span class="qn">Question ${i + 1}</span><span class="qt">${q.topic}</span><span class="pts">${q.points} points</span>${qStatus(i)}`;
+}
 function renderQuiz() {
   const box = document.getElementById('questions');
-  box.innerHTML = D.questions.map((q, i) => `
-    <div class="q ${quiz.done[i] ? 'done' : ''}" id="q${i}">
-      <div class="q-head"><span class="qn">Question ${i + 1}</span><span class="qt">${q.topic}</span><span class="pts">${q.points} points</span></div>
-      <p class="q-intro">${q.intro}</p>
+  const firstOpen = quiz.done.indexOf(false);
+  box.innerHTML = D.questions.map((q, i) => accItem('q' + i, qHead(i),
+    `<div class="q-body"><p class="q-intro">${q.intro}</p>
       <ol>${q.parts.map(p => `<li><span>${p[1]}</span><span class="pp">[${p[0]} pts]</span></li>`).join('')}</ol>
-      <div class="q-body"></div>
-    </div>`).join('');
+      <div class="q-answer-slot"></div></div>`, i === firstOpen)).join('');
   D.questions.forEach((q, i) => renderQBody(i));
   typeset(box);
   progress(false);
 }
+function refreshHead(i) {
+  const acc = document.getElementById('q' + i);
+  acc.classList.toggle('done', quiz.done[i]);
+  acc.querySelector('.acc-head').innerHTML = qHead(i) + CHEV;
+}
 function renderQBody(i) {
-  const body = document.querySelector(`#q${i} .q-body`);
-  document.getElementById('q' + i).classList.toggle('done', quiz.done[i]);
+  const body = document.querySelector(`#q${i} .q-answer-slot`);
+  refreshHead(i);
   if (quiz.done[i]) {
     body.innerHTML = `<div class="q-answer">${esc(quiz.answers[i])}</div>
-      <div class="q-actions"><button class="btn" data-edit>Edit answer</button><span class="msg ok">✓ Submitted</span></div>`;
+      <div class="q-actions"><button class="btn" data-edit>Edit answer</button></div>`;
     body.querySelector('[data-edit]').onclick = () => { quiz.done[i] = false; save(); renderQBody(i); progress(false); body.querySelector('textarea').focus(); };
   } else {
-    body.innerHTML = `<textarea placeholder="Answer (a), (b) and (c) here…" aria-label="Your answer to question ${i + 1}">${esc(quiz.answers[i])}</textarea>
+    body.innerHTML = `<textarea placeholder="Answer (a), (b) and (c) here" aria-label="Your answer to question ${i + 1}">${esc(quiz.answers[i])}</textarea>
       <div class="q-actions"><button class="btn primary" data-sub>Submit answer</button><span class="msg">Saved in this browser only.</span></div>`;
     const ta = body.querySelector('textarea');
-    ta.oninput = () => { quiz.answers[i] = ta.value; save(); };
+    ta.oninput = () => { const had = !!quiz.answers[i]; quiz.answers[i] = ta.value; save(); if (had !== !!ta.value) refreshHead(i); };
     body.querySelector('[data-sub]').onclick = () => {
       if (!ta.value.trim()) { ta.classList.remove('shake'); void ta.offsetWidth; ta.classList.add('shake'); body.querySelector('.msg').textContent = 'Please write an answer first.'; return; }
       quiz.answers[i] = ta.value.trim(); quiz.done[i] = true; save(); renderQBody(i); progress(true);
+      // close this question and open the next unanswered one
+      setTimeout(() => {
+        toggleAcc(document.getElementById('q' + i), false);
+        const nxt = quiz.done.indexOf(false);
+        if (nxt >= 0) toggleAcc(document.getElementById('q' + nxt), true);
+      }, 500);
     };
   }
 }
 function progress(animate) {
   const n = quiz.done.filter(Boolean).length;
   document.getElementById('np-count').textContent = `${n}/3`;
-  document.getElementById('np-fill').style.width = n / 3 * 100 + '%';
+  document.getElementById('exam-pill').classList.toggle('done', n === 3);
   document.getElementById('quiz-fill').style.width = n / 3 * 100 + '%';
   document.getElementById('quiz-count').textContent = `${n}/3 submitted`;
   if (n === 3 && !quiz.unlocked) { quiz.unlocked = true; save(); unlock(animate); }
   else if (quiz.unlocked) unlock(false);
-  else if (n < 3) renderSolutions();
+  else renderSolutions();
 }
 function unlock(animate) {
-  const a = document.getElementById('nav-solutions');
-  a.classList.remove('locked'); a.classList.add('unlocked');
-  if (animate) { a.classList.remove('just-unlocked'); void a.offsetWidth; a.classList.add('just-unlocked'); }
+  const a = document.querySelector('.menu a[data-sec=solutions]');
+  if (a) { a.classList.remove('locked'); a.classList.add('unlocked'); }
   document.getElementById('go-solutions').setAttribute('aria-disabled', 'false');
   renderSolutions();
 }
 function renderSolutions() {
-  const lockBox = document.getElementById('solutions-locked'), body = document.getElementById('solutions-body');
-  if (!quiz.unlocked) { lockBox.hidden = false; body.hidden = true; return; }
-  lockBox.hidden = true; body.hidden = false;
-  body.innerHTML = D.questions.map((q, i) => `
-    <div class="sol" style="animation-delay:${i * 120}ms">
-      <h3>${i + 1}. ${q.topic} <span class="label" style="margin-left:6px">${q.points} pts</span></h3>
-      <div class="sol-grid">
+  const lockBox = document.getElementById('solutions-locked'), wrap = document.getElementById('solutions-wrap'), body = document.getElementById('solutions-body');
+  if (!quiz.unlocked) { lockBox.hidden = false; wrap.hidden = true; return; }
+  lockBox.hidden = true; wrap.hidden = false;
+  body.innerHTML = D.questions.map((q, i) => accItem('s' + i,
+    `<span class="qn">${i + 1}. ${q.topic}</span><span class="pts">${q.points} points</span><span class="status"></span>`,
+    `<div class="sol-grid">
         <div><div class="label">Your answer</div><div class="yours">${quiz.answers[i] ? esc(quiz.answers[i]) : '<em>No answer yet</em>'}</div></div>
-        <div><div class="label">Suggested solution</div><ol>${q.solution.map(s => `<li>${s}</li>`).join('')}</ol></div>
-      </div>
-    </div>`).join('');
+        <div><div class="label">Suggested solution</div><p class="sol-q">${q.intro}</p><ol>${q.solution.map((s, k) => `<li><span class="sub-q">${q.parts[k][1]}</span><br>${s}</li>`).join('')}</ol></div>
+      </div>`, i === 0)).join('');
   typeset(body);
 }
 
@@ -536,11 +562,48 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   io.unobserve(e.target);
 }), { threshold: .15 });
 document.querySelectorAll('.reveal').forEach(e => io.observe(e));
-const links = [...document.querySelectorAll('.nav nav a')];
-const spy = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.dataset.sec === e.target.id));
-}), { rootMargin: '-35% 0px -60% 0px' });
-document.querySelectorAll('section.sec').forEach(s => spy.observe(s));
+/* ---------- header: progress bar, chapter ticker, menu ---------- */
+const secs = [...document.querySelectorAll('section.sec')];
+const menu = document.getElementById('menu'), menuBtn = document.getElementById('menu-btn');
+const LOCK = '<svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
+menu.innerHTML = secs.map((s, i) => `<a href="#${s.id}" data-sec="${s.id}" class="${s.id === 'solutions' && !quiz.unlocked ? 'locked' : s.id === 'solutions' ? 'unlocked' : ''}"><i>${String(i + 1).padStart(2, '0')}</i>${s.dataset.title}${s.id === 'solutions' ? LOCK : ''}</a>`).join('');
+const setMenu = o => { menu.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); };
+menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); });
+document.addEventListener('click', e => { if (!e.target.closest('.top-right')) setMenu(false); });
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+const fill = document.getElementById('progress-fill'), ticks = document.getElementById('progress-ticks');
+const tkNum = document.getElementById('tk-num'), tkWin = document.querySelector('.tk-window');
+let current = 0;
+function placeTicks() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  ticks.innerHTML = secs.slice(1).map(s => `<span style="left:${Math.min(100, (s.offsetTop - 64) / max * 100)}%"></span>`).join('');
+}
+function setChapter(i) {
+  if (i === current) return;
+  const down = i > current; current = i;
+  const old = tkWin.querySelector('.tk-title:not(.leaving)');
+  const nu = document.createElement('span');
+  nu.className = 'tk-title ' + (down ? 'in-up' : 'in-down');
+  nu.textContent = secs[i].dataset.title;
+  tkWin.appendChild(nu);
+  void nu.offsetWidth;
+  nu.className = 'tk-title';
+  if (old) { old.classList.add('leaving', down ? 'out-up' : 'out-down'); setTimeout(() => old.remove(), 500); }
+  tkNum.textContent = String(i + 1).padStart(2, '0');
+  menu.querySelectorAll('a').forEach((a, k) => a.classList.toggle('active', k === i));
+}
+function onScroll() {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  fill.style.width = (max > 0 ? Math.min(1, y / max) * 100 : 0) + '%';
+  let i = 0;
+  secs.forEach((s, k) => { if (s.offsetTop - innerHeight * 0.35 <= y) i = k; });
+  if (y >= max - 2) i = secs.length - 1;
+  setChapter(i);
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', placeTicks);
+menu.querySelector('a').classList.add('active');
 function countUp() {
   document.querySelectorAll('[data-count]').forEach((el, k) => {
     const end = +el.dataset.count, suf = el.dataset.suffix || '', fmt = el.dataset.fmt === 'int' ? d3.format(',') : d => d;
@@ -549,12 +612,16 @@ function countUp() {
   });
 }
 
+/* ---------- lender list ---------- */
+document.getElementById('lender-list').innerHTML = D.lenders.map(l =>
+  `<div><dt><i style="background:${l.key === 'big4' ? D.big4Color : byKey[l.key].color}"></i>${l.name}</dt><dd>${l.def}</dd></div>`).join('');
+
 /* ---------- init ---------- */
 function drawAll() { drawShares(); drawBars(); drawWaffle(); drawBins(); drawTotal(); drawExt(); }
-shareChips(); binChips(); regTable(); extTable(); drawAll(); setDecline(20); renderQuiz(); countUp();
+shareChips(); binChips(); regTable(); extTable(); drawAll(); setDecline(20); renderQuiz(); countUp(); placeTicks(); onScroll();
 let rt; let lastW = innerWidth;
 addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => { drawAll(); setDecline(state.decline); }, 150); });
 addEventListener('load', () => {
-  typeset(document.body);
+  typeset(document.body); placeTicks();
 });
 })();
