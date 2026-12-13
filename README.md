@@ -7,7 +7,7 @@ Empirical Methods (UZH, HS 2026). This repository holds two problem sets:
 | **PS3** | Replication code, data and report source | repository root: `main.py`, `code/`, `data/`, `output/`, `Problem_Set_3_4_Template.tex`, `requirements.txt` |
 | **PS4** | Interactive website | `ps4-website/` (see [`ps4-website/README.md`](ps4-website/README.md)) |
 
-Live website: *add the Vercel link here*
+Live website: **https://small-bank-lending-lab.vercel.app**
 
 ---
 
