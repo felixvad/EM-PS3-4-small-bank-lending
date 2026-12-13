@@ -446,10 +446,23 @@ function extTable() {
 /* ---------- 9. quiz ---------- */
 const MATH = { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false };
 const typeset = el => { if (window.renderMathInElement) renderMathInElement(el, MATH); };
-const KEY = 'sbl-quiz-v2';
-let quiz = { answers: ['', '', ''], done: [false, false, false], unlocked: false };
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.answers) quiz = s; } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(quiz)); } catch (e) {} };
+const KEY = 'sbl-quiz-v3';
+const TTL = 60 * 60 * 1000;   // answers are forgotten 1 hour after the last change
+const fresh = () => ({ answers: ['', '', ''], done: [false, false, false], unlocked: false, t: Date.now() });
+let quiz = fresh();
+try {
+  localStorage.removeItem('sbl-quiz-v1'); localStorage.removeItem('sbl-quiz-v2');
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s && s.answers && s.t && Date.now() - s.t < TTL) quiz = s; else localStorage.removeItem(KEY);
+} catch (e) {}
+const save = () => { quiz.t = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(quiz)); } catch (e) {} };
+function resetQuiz() {
+  quiz = fresh(); try { localStorage.removeItem(KEY); } catch (e) {}
+  const a = document.querySelector('.menu a[data-sec=solutions]');
+  if (a) { a.classList.add('locked'); a.classList.remove('unlocked'); }
+  document.getElementById('go-solutions').setAttribute('aria-disabled', 'true');
+  renderQuiz();
+}
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CHEV = '<svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 5.5l3.5 3.5 3.5-3.5"/></svg>';
 function accItem(id, head, inner, open) {
@@ -496,7 +509,7 @@ function renderQBody(i) {
     body.querySelector('[data-edit]').onclick = () => { quiz.done[i] = false; save(); renderQBody(i); progress(false); body.querySelector('textarea').focus(); };
   } else {
     body.innerHTML = `<textarea placeholder="Answer (a), (b) and (c) here" aria-label="Your answer to question ${i + 1}">${esc(quiz.answers[i])}</textarea>
-      <div class="q-actions"><button class="btn primary" data-sub>Submit answer</button><span class="msg">Saved in this browser only.</span></div>`;
+      <div class="q-actions"><button class="btn primary" data-sub>Submit answer</button><span class="msg">Kept in this browser for one hour.</span></div>`;
     const ta = body.querySelector('textarea');
     ta.oninput = () => { const had = !!quiz.answers[i]; quiz.answers[i] = ta.value; save(); if (had !== !!ta.value) refreshHead(i); };
     body.querySelector('[data-sub]').onclick = () => {
@@ -562,6 +575,10 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   io.unobserve(e.target);
 }), { threshold: .15 });
 document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+document.getElementById('reset-quiz').addEventListener('click', () => {
+  if (confirm('Delete your answers and lock the solutions again?')) resetQuiz();
+});
+
 /* ---------- header: progress bar, chapter ticker, menu ---------- */
 const secs = [...document.querySelectorAll('section.sec')];
 const menu = document.getElementById('menu'), menuBtn = document.getElementById('menu-btn');
