@@ -18,7 +18,7 @@ It is a static site (HTML, CSS and JavaScript with D3). There is no build step a
 ## Run locally
 
 ```bash
-cd website
+cd ps4-website
 python3 -m http.server 8000
 ```
 
@@ -27,7 +27,7 @@ Then open http://localhost:8000.
 ## Deploy on Vercel
 
 1. In Vercel, choose **Add New → Project** and import the GitHub repo `EM-PS3-4-small-bank-lending`.
-2. Set **Root Directory** to `website` and **Framework Preset** to `Other`. Leave the build command empty.
+2. Set **Root Directory** to `ps4-website` and **Framework Preset** to `Other`. Leave the build command empty.
 3. Click **Deploy**. Every push to `main` redeploys the site automatically.
 
 ## Notes

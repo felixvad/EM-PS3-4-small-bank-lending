@@ -1,6 +1,19 @@
 # Replication of Begley & Srinivasan, "Small Bank Lending in the Era of Fintech and Shadow Banks: A Sideshow?"
 
-Problem Set 3, Empirical Methods (UZH, HS 2026). Replication code in Python.
+Empirical Methods (UZH, HS 2026). This repository holds two problem sets:
+
+| | What | Where |
+|---|---|---|
+| **PS3** | Replication code, data and report source | repository root: `main.py`, `code/`, `data/`, `output/`, `Problem_Set_3_4_Template.tex`, `requirements.txt` |
+| **PS4** | Interactive website | `ps4-website/` (see [`ps4-website/README.md`](ps4-website/README.md)) |
+
+Live website: *add the Vercel link here*
+
+---
+
+# Problem Set 3: replication package
+
+Replication code in Python.
 
 **Run everything:** `pip install -r requirements.txt`, then `python main.py` from the repository root.
 All paths are relative; every table and figure in the report is produced by the scripts below.
@@ -37,6 +50,8 @@ output/tables/  output/figures/ results used in the report
 
 Python 3.12 (requires Python >= 3.11), pandas 3.0.5, pyfixest 0.70.0 (`feols` with absorbed state fixed effects, CRV1 standard errors clustered by MSA), matplotlib 3.11.2.
 
-## Problem Set 4: interactive website
+---
 
-The static website is in `website/` (HTML/CSS/JavaScript with D3, deployed on Vercel with Root Directory `website`). See `website/README.md` for how to run and deploy it. Its numbers come from `output/tables/` and `data/processed/`.
+# Problem Set 4: interactive website
+
+Everything for PS4 is in `ps4-website/`. It is a static site (HTML, CSS and JavaScript with D3) without a build step, hosted on Vercel with **Root Directory** set to `ps4-website`. It does not change any PS3 file. Its numbers come from `output/tables/` and `data/processed/` of the PS3 replication. How to run and deploy it: [`ps4-website/README.md`](ps4-website/README.md).
