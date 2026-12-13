@@ -36,3 +36,7 @@ output/tables/  output/figures/ results used in the report
 ## Software
 
 Python 3.12 (requires Python >= 3.11), pandas 3.0.5, pyfixest 0.70.0 (`feols` with absorbed state fixed effects, CRV1 standard errors clustered by MSA), matplotlib 3.11.2.
+
+## Problem Set 4: interactive website
+
+The static website is in `website/` (HTML/CSS/JavaScript with D3, deployed on Vercel with Root Directory `website`). See `website/README.md` for how to run and deploy it. Its numbers come from `output/tables/` and `data/processed/`.
