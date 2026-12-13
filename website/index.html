@@ -11,9 +11,9 @@
 <body>
 <header class="top">
   <div class="top-inner">
-    <a href="#summary" class="brand" aria-label="Back to top">
-      <span class="brand-mark"></span>
-      <span class="brand-text"><strong>Small Bank Lending</strong> Replication Lab</span>
+    <a href="#summary" class="brand" aria-label="Small Bank Lending Replication Lab, back to top">
+      <span class="brand-text"><strong class="scramble">Small Bank Lending</strong> <span class="brand-sub">Replication Lab</span></span>
+      <svg class="brand-up" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2.5M2.5 6L6 2.5 9.5 6"/></svg>
     </a>
     <div class="ticker" aria-live="polite">
       <span class="tk-num" id="tk-num">01</span>
@@ -72,7 +72,9 @@
     </figure>
   </div>
 
-  <div class="glossary">
+  <div class="glossary-card">
+    <div class="gc-head"><h3>Key terms used on this page</h3><p>Who the lenders are and how the analysis works, in plain words.</p></div>
+    <div class="glossary">
     <div>
       <h3 class="label">The seven types of lenders</h3>
       <dl class="lenders" id="lender-list"></dl>
@@ -88,10 +90,11 @@
         <dt>Stars and intervals</dt><dd>Stars mark estimates that are unlikely to be zero: <span class="sig">*</span> at the 10% level, <span class="sig">**</span> at 5%, <span class="sig">***</span> at 1%. The lines on bars show 95% confidence intervals, the range the true value most likely lies in.</dd>
       </dl>
     </div>
+    </div>
   </div>
 
   <details class="math">
-    <summary>Equations for readers who know econometrics</summary>
+    <summary>Underlying equations of the analysis</summary>
     <div class="math-body">
       <p>For each lender class <i>LC</i> and county <i>c</i> in state <i>s</i>:</p>
       <p class="eq">$$\text{Growth}^{LC}_{c} = \phi\,\text{Growth}^{Big4}_{c} + \zeta_{s(c)} + \Gamma' X_{c} + \varepsilon_{c}, \qquad \text{Growth}^{LC}_{c}=100\cdot\frac{\text{Orig}^{LC}_{c,2015}-\text{Orig}^{LC}_{c,2008}}{\text{Orig}^{All}_{c,2008}}$$</p>

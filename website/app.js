@@ -612,6 +612,59 @@ function countUp() {
   });
 }
 
+/* ---------- smooth expand / collapse for <details> ---------- */
+document.querySelectorAll('details.math').forEach(d => {
+  const sum = d.querySelector('summary'), body = d.querySelector('.math-body');
+  const E = 'cubic-bezier(.2,.7,.2,1)';
+  let anim;
+  sum.addEventListener('click', e => {
+    e.preventDefault();
+    if (anim) anim.cancel();
+    if (reduce) { d.open = !d.open; return; }
+    if (!d.open || d.classList.contains('closing')) {
+      d.classList.remove('closing'); d.open = true; d.classList.add('opening');
+      const h = body.scrollHeight;
+      anim = body.animate([{ height: '0px' }, { height: h + 'px' }], { duration: 480, easing: E });
+      requestAnimationFrame(() => requestAnimationFrame(() => d.classList.remove('opening')));
+      anim.onfinish = () => { anim = null; };
+    } else {
+      d.classList.add('closing');
+      const h = body.offsetHeight;
+      anim = body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 360, easing: E });
+      anim.onfinish = () => { d.open = false; d.classList.remove('closing'); anim = null; };
+    }
+  });
+});
+
+/* ---------- logo: pixel scramble on hover ---------- */
+(() => {
+  const el = document.querySelector('.scramble'); if (!el) return;
+  const text = el.textContent, PX = '█▓▒░▚▞▖▗▘▝';
+  el.innerHTML = [...text].map(ch => `<span class="ch">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+  const chs = [...el.querySelectorAll('.ch')];
+  const fixW = () => chs.forEach(s => { s.style.width = ''; s.style.width = s.getBoundingClientRect().width + 'px'; });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fixW);
+  let raf, running = false;
+  function run() {
+    if (running || reduce) return; running = true;
+    const t0 = performance.now(), dur = 650;
+    const step = now => {
+      const p = (now - t0) / dur;
+      chs.forEach((s, i) => {
+        const orig = text[i]; if (orig === ' ') return;
+        const local = p * (chs.length + 6) - i;          // wave from left to right
+        if (local > 0 && local < 6) { s.textContent = PX[(Math.random() * PX.length) | 0]; s.classList.add('px'); }
+        else { s.textContent = orig; s.classList.remove('px'); }
+      });
+      if (p < 1) raf = requestAnimationFrame(step);
+      else { chs.forEach((s, i) => { if (text[i] !== ' ') { s.textContent = text[i]; s.classList.remove('px'); } }); running = false; }
+    };
+    raf = requestAnimationFrame(step);
+  }
+  document.querySelector('.brand').addEventListener('mouseenter', run);
+  document.querySelector('.brand').addEventListener('focus', run);
+})();
+
 /* ---------- lender list ---------- */
 document.getElementById('lender-list').innerHTML = D.lenders.map(l =>
   `<div><dt><i style="background:${l.key === 'big4' ? D.big4Color : byKey[l.key].color}"></i>${l.name}</dt><dd>${l.def}</dd></div>`).join('');
